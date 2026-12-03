@@ -163,13 +163,13 @@
   },
   "117": {
     "category": [
-      "hot"
+      "hot",
+      "warm"
     ],
     "route": [
       "sales"
     ],
-    "why": "resend of #115 with a shorter name and a different email",
-    "duplicate_of": 115,
+    "why": "resend of #115 with a shorter name and a different email. The strict duplicate rule doesn't match it (by design), so it is read alone: a bare 'did my message arrive?' is warm, still goes to sales",
     "source": "edge"
   },
   "118": {

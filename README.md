@@ -43,7 +43,7 @@ I wrote down what I expected for all 12 submissions in `data/expected.json` befo
 
 The two route misses on the first run were #5 and #7. Both were cold and the model sent them to sales. That was my instruction being vague about where cold leads go, so I made the rule explicit: cold goes nowhere, unless it asks for something only a person can answer, like #11's rate card.
 
-The failure handling has its own tests in `tests/test_failures.py`. They swap Claude for a fake client that misbehaves on purpose: the API goes down, the answer comes back broken once, then twice, the answer gets cut off, the model falls for the injection in #7. Others cover odd input: empty fields sent as null, a number where text should be, two people with the same surname at one company, and normal wording like "for the AI industry" that must not look like an injection. All 13 pass and cost nothing to run. To make sure they prove something, I ran them against the earlier version of the code and watched the new ones fail, and I switched the injection guard off once and watched its test fail.
+The failure handling has its own tests in `tests/test_failures.py`. They swap Claude for a fake client that misbehaves on purpose: the API goes down, the answer comes back broken once, then twice, the answer gets cut off, the model falls for the injection in #7, the account runs out of credit. Others cover the rules and odd input: a null row or null id, a number where text should be, Michael and Michelle Chen at one company staying two people, someone typing N/A in every field but writing a real message, a resend after a warm answer getting read again, a stranger typing `</submission>` to break out of the data tags, a hot lead the model sent "nowhere", and normal wording like "for the AI industry" that must not look like an injection. All 20 pass and cost nothing to run. To make sure they prove something, I ran them against the version before the last round of fixes: 11 of the 20 fail there.
 
 ### A harder set the brief didn't include
 
@@ -65,10 +65,12 @@ Twelve, or 29, examples prove the plumbing and the obvious cases. They don't pro
 | API down, rate limited or a server error | The SDK retries twice on its own. If it still fails, the lead becomes `needs_review`, gets saved, and is posted to Slack as "needs a person". It is never dropped. |
 | Model returns broken output | The answer has to match a fixed shape (category, route, reason, language) with only the allowed values. If it doesn't, it retries once, then `needs_review`. |
 | Answer cut off, or model refuses | Same as above. |
-| Prompt injection (#7) | The text is passed to the model as data inside tags, and the instructions say a stranger wrote it. A keyword check flags it before the AI call. If a flagged message still comes back "hot", it's held for a person and never pinged as hot. |
-| Same person submits twice (#9) | Same first initial, surname and company email domain means duplicate, so "Sarah Klein" and "S. Klein" at fernbrook.io match. On gmail and other free addresses it needs the exact same address. It copies the first answer, skips the AI call and never pings Slack twice. |
+| Prompt injection (#7) | The text is passed to the model as data inside tags, the instructions say a stranger wrote it, and a stranger can't close those tags early. A keyword check flags it before the AI call. If a flagged message still comes back "hot", it's held for a person and never pinged as hot. |
+| Same person submits twice (#9) | Same email address, or the same full name at the same company domain, means the same person. If sales was already pinged about them as hot in this batch, the resend skips the AI call and Slack. A resend after a warm or cold answer is read again, because the second message may be the one with the detail. The match is strict on purpose: a missed duplicate costs one extra ping, a wrong match would hide a real lead. |
+| Not a lead, but someone has to act (existing client, GDPR request) | Routed to `operations` and posted to Slack, so it doesn't sit unseen in a file. |
+| Model picks "hot" but routes it nowhere | Every hot or warm lead goes to sales whatever the model picked, and the row is flagged so the slip is visible. |
 | Empty, null or missing fields | Every field is turned into text before anything else runs. If one row still hits an error, that row becomes `needs_review` and the rest of the batch carries on. |
-| API key wrong or expired | The run stops on the first lead with a clear message, instead of marking all of them `needs_review`. |
+| API key wrong, no credit left, or wrong model name | The run stops on the first lead with a clear message, instead of marking all of them `needs_review`. Rows already done are saved. |
 | Stranger types `<!channel>` or a disguised link | Text from the form is escaped before it goes to Slack, so it shows up as plain text. |
 | Spam (#3) | Filtered by rules before the AI call, so it costs nothing. |
 | Slack is down | Retries once, then saves the message to `results/slack_failed.txt` (kept between runs) and records it in the results. |
@@ -78,8 +80,9 @@ Twelve, or 29, examples prove the plumbing and the obvious cases. They don't pro
 - Company size and country are whatever the person typed. A small company can type 201-500 and look hot.
 - #10 ("pricing?") is warm because the model guessed from the domain globexcloud.com that it's a tech company. That's a guess, and the reason says so. A person should check it.
 - Duplicates are only caught inside one batch. A resend next week would be a new lead. In real use that check belongs in the CRM, which already knows every contact.
-- A duplicate copies the first answer. If someone writes again with much better detail, the second message isn't re-read. It's in the results, but it doesn't change the category.
-- The injection keyword check only catches obvious English phrasing. The German one and the JSON one in the edge set got past the keywords, and the model still ignored them. So the model is the main guard and the keywords are a backup.
+- The duplicate rule is strict, so "Katrin Vogel" at k.vogel@ and "K. Vogel" at katrin.vogel@ are treated as two people (edge case #117). Sales gets a second ping for the same person. I chose that over merging two real colleagues.
+- Someone who sends the same injection ten times gets ten AI calls and ten "needs a person" pings. Fine at contact-form volume. At scale it wants a rate limit per email.
+- The injection keyword check only catches obvious English phrasing and a pasted JSON answer. The German one in the edge set got past the keywords, and the model still ignored it. So the model is the main guard and the keywords are a backup.
 - The reply drafts can sound confident about things the agency doesn't do. They're drafts for that reason: nothing gets sent without a person reading it.
 - It sends form data (names, emails, messages) to Anthropic's API. For real use that needs to be covered in the privacy policy and the data processing agreement.
 
@@ -100,7 +103,7 @@ When a lead is hot, Claude writes a short first reply in the lead's own language
 
 Why this over the alternatives:
 
-- **Speed to first reply is what decides inbound leads.** The alert tells sales a lead exists. The draft gets the reply out in two minutes instead of whenever someone finds the time to write it.
+- **The slow part after the alert is the first reply.** The alert tells sales a lead exists. Writing a good first reply takes time, more so when the lead writes in a language nobody on the team speaks. The draft turns that into reading and editing.
 - **Creating the CRM record** matters, but most forms already push into the CRM, so I'd be rebuilding something that probably exists.
 - **Enrichment** (filling company size and funding from a data provider) would make the triage more accurate, but it adds a paid tool and its own data quality problems. It's the step I'd do second.
 - **Sending the reply automatically** saves a few more minutes, but one wrong email to a real prospect costs more than the minutes it saves. A person stays the last step.
