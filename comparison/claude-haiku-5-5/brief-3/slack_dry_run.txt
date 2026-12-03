@@ -1,0 +1,53 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* Series C B2B data platform (201-500 staff, US) with VP Marketing contact needing paid media and attribution help after LinkedIn CPL doubled, plus EMEA launch next quarter.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Fernbrook's EMEA launch and LinkedIn cost per lead
+> Hi Sarah,
+> 
+> Thanks for reaching out. Launching a data platform into EMEA next quarter is a big move, and a doubled LinkedIn cost per lead since summer, combined with not being able to see which campaigns actually feed pipeline, is a hard position to plan from.
+> 
+> We usually start by tying paid spend to pipeline in your CRM so you can see which campaigns and audiences earn their cost, then tune the paid mix around that view for the new markets.
+> 
+> Would you have 20 minutes for a call next week? I can do [Day, Time option 1] or [Day, Time option 2], and I'm happy to work around your time zone.
+> 
+> Looking forward to hearing from you.
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at a 201-500 employee German company with a clear need for tracking audit and attribution fixes, a service VertoDigital sells, with a 2027 planning deadline.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: HubSpot and GA4 mismatch before 2027 planning
+> Hallo Frau Wagner,
+> 
+> vielen Dank für Ihre Nachricht. Dass HubSpot und GA4 nicht übereinstimmen und Vertrieb den Marketingzahlen deshalb nicht mehr traut, ist ein Problem, das sich vor der Budgetplanung für 2027 unbedingt lösen lässt. Wir gehen solche Fälle meist so an, dass wir zuerst das Tracking prüfen, Konversionen und UTM-Parameter sauber abgleichen und danach die Attributionslogik so festlegen, dass Marketing und Vertrieb mit denselben Zahlen arbeiten.
+> 
+> Hätten Sie Zeit für ein etwa 20-minütiges Gespräch? Wenn ja, schlage ich [Termin 1] oder [Termin 2] vor. Gern passe ich mich auch Ihrem Kalender an.
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* Payfolio, a Series B fintech SaaS (51-200 staff, EU-based) with a CMO asking for LinkedIn ABM campaigns for the UK market and a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: LinkedIn ABM for UK fintech market
+> Здравейте, Георги,
+> 
+> Благодарим за съобщението. От вашето описание разбираме, че след Series B искате да отворите пазара във Великобритания и да достигнете до точно определени фирми и лица, които вземат решения, в конкурентна fintech среда, като LinkedIn ABM кампаниите са подходящият канал за това.
+> 
+> Обикновено подхождаме към такива задачи, като първо дефинираме целевия списък от акаунти и роли, след това изграждаме послания за всеки сегмент и измерваме резултатите по реални срещи, а не само по кликове.
+> 
+> Бихте ли отделили 20 минути за кратко обаждане? Предлагаме [ВРЕМЕ 1] или [ВРЕМЕ 2] следващата седмица. Ако някоя от опциите ви е удобна, само ни уведомете.
+
+_In English (not part of the reply): The reply thanks Georgi for his message about LinkedIn ABM for the UK market, briefly describes how the agency approaches such campaigns, and proposes a 20-minute call with two time options to be filled in._
+
+------------------------------------------------------------
+

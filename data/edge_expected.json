@@ -1,5 +1,5 @@
 {
-  "_note": "Written after the brief set was passing. After the first edge run I added the operations route and the recruiter rule to the prompt, so #103, #104 and #106 are no longer unseen cases. A list means any of those answers is acceptable.",
+  "_note": "Written after the brief set was passing. After the first edge run I added the operations route and the recruiter rule to the prompt, so #103, #104 and #106 are no longer unseen cases. A list means any of those answers is acceptable. #113 (backlink spam): one prompt change was tried after Haiku routed it to partnerships. It did not change Haiku's answer and was kept.",
   "101": {
     "category": [
       "cold"

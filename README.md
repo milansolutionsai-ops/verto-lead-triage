@@ -2,6 +2,18 @@
 
 A small Python workflow that sorts every contact-form submission into hot, warm, cold or not a lead, says why in one sentence, and sends it to the right place. Hot leads land in Slack together with a first reply that a salesperson can edit and send.
 
+## How I built it
+
+With Claude Code. It wrote the code, the tests and most of this README. I set the scope, made the calls below and checked the results. Where this README says "I", that's what it means.
+
+The calls I made:
+
+- **Test past your 12 examples.** I asked for cases the brief didn't cover. That became a second set of 17, and it found a gap: no route for "not a lead, but someone has to act".
+- **An outside review before sending.** Three other models reviewed the whole repo: Fable, then Gemini and ChatGPT, which I ran myself in their own chats. Claude Code sorted their findings into real problems and wrong claims, and fixed the real ones. Most of the guards in the failure table came out of that.
+- **The model.** The first version ran on Opus. That felt like too much for sorting form submissions, so I had Haiku, Sonnet and Opus measured on the same cases and picked on the numbers (see What it costs).
+- **A backup provider**, so an Anthropic outage doesn't stop the triage.
+- **Slack for real**, in my own test workspace, not only as a file.
+
 ```
 submissions.json
    |
@@ -9,7 +21,8 @@ submissions.json
    |
    2. Claude sorts it: category + route + one-sentence reason
    |
-   3. guards: broken answer, API down, injection that says "hot"  =  needs_review
+   3. guards: broken answer, injection that says "hot"  =  needs_review
+      Anthropic down?  =  a backup model from another company answers (Gemini via OpenRouter)
    |
    4. every result saved to results/results.json and results/results.csv
    |
@@ -21,10 +34,17 @@ submissions.json
 ```
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-copy .env.example .env        (add ANTHROPIC_API_KEY and SLACK_WEBHOOK_URL)
+copy .env.example .env        (add ANTHROPIC_API_KEY, and SLACK_WEBHOOK_URL if you have one)
 .venv\Scripts\python triage.py
 .venv\Scripts\python check.py
 .venv\Scripts\python tests\test_failures.py
+```
+
+The tests need no API key: they swap Claude for a stand-in that misbehaves on purpose. Two more commands, both optional:
+
+```
+.venv\Scripts\python triage.py --simulate-outage   (needs OPENROUTER_API_KEY: pretends Anthropic is down)
+.venv\Scripts\python compare_models.py --backup     (runs Haiku, Sonnet, Opus and the backup, 3 times each)
 ```
 
 Without a Slack webhook, or with `--no-slack`, the Slack posts go to `results/slack_dry_run.txt` so nothing is lost.
@@ -33,17 +53,17 @@ I ran it once against a real test Slack workspace. `docs/slack-hot-lead-post.jpg
 
 ## How I checked it
 
-I wrote down what I expected for all 12 submissions in `data/expected.json` before the first run. Five of those labels are yours from the brief, the other seven are mine. `check.py` compares the output against that file.
+The expected answer for all 12 submissions was written down in `data/expected.json` before the first run. Five of those labels are yours from the brief, the other seven are mine. `check.py` compares the output against that file.
 
 | Run | Your 5 labels | All 12 categories | All 12 routes |
 |---|---|---|---|
 | First run, Opus 5.5 | 5/5 | 12/12 | 10/12 |
 | After tightening the routing rule, two runs | 5/5 | 12/12 | 12/12 |
-| Same prompt on Haiku 5.5 | 5/5 | 12/12 | 12/12 |
+| Final prompt, Haiku 5.5 (the default), 3 runs | 5/5 every run | 12/12 every run | 12/12 every run |
 
 The two route misses on the first run were #5 and #7. Both were cold and the model sent them to sales. That was my instruction being vague about where cold leads go, so I made the rule explicit: cold goes nowhere, unless it asks for something only a person can answer, like #11's rate card.
 
-The failure handling has its own tests in `tests/test_failures.py`. They swap Claude for a fake client that misbehaves on purpose: the API goes down, the answer comes back broken once, then twice, the answer gets cut off, the model falls for the injection in #7, the account runs out of credit. Others cover the rules and odd input: a null row or null id, a number where text should be, Michael and Michelle Chen at one company staying two people, someone typing N/A in every field but writing a real message, a resend after a warm answer getting read again, a stranger typing `</submission>` to break out of the data tags, a hot lead the model sent "nowhere", and normal wording like "for the AI industry" that must not look like an injection. All 20 pass and cost nothing to run. To make sure they prove something, I ran them against the version before the last round of fixes: 11 of the 20 fail there.
+The failure handling has its own tests in `tests/test_failures.py`. They swap Claude for a fake client that misbehaves on purpose: the API goes down, the answer comes back broken once, then twice, the answer gets cut off, the model falls for the injection in #7, the account runs out of credit. Others cover the rules and odd input: a null row or null id, a number where text should be, Michael and Michelle Chen at one company staying two people, someone typing N/A in every field but writing a real message, a resend after a warm answer getting read again, a stranger typing `</submission>` to break out of the data tags, a hot lead the model sent "nowhere", and normal wording like "for the AI industry" that must not look like an injection. Three more cover the backup provider: Anthropic down and the backup answers, both down, and broken output that must not be sent to the backup. All 23 pass and cost nothing to run. To make sure they prove something, I ran the 20 earlier ones against the version before the last round of fixes: 11 of them fail there.
 
 ### A harder set the brief didn't include
 
@@ -54,7 +74,7 @@ The failure handling has its own tests in `tests/test_failures.py`. They swap Cl
 .venv\Scripts\python check.py --expected data/edge_expected.json --results results_edge/results.json
 ```
 
-The first run on it showed two real gaps. The existing client and the GDPR request both went "nowhere", because the brief's four routes have no place for "not a lead, but someone must act on it". So I added a fifth route, `operations`. A recruiter offering candidates went to partnerships, so the prompt now sends recruiters to HR. After those changes it scores 17/17, but to be fair about it: those three cases are no longer unseen, and several cases accept more than one answer because they're judgement calls.
+The first run on it showed two real gaps. The existing client and the GDPR request both went "nowhere", because the brief's four routes have no place for "not a lead, but someone must act on it". So I added a fifth route, `operations`. A recruiter offering candidates went to partnerships, so the prompt now sends recruiters to HR. After those changes Sonnet and Opus score 17/17. Haiku gets every category right but sends the backlink spam (#113) to partnerships instead of nowhere, in all 3 runs. I tried one prompt change for it and it didn't help, so I left it: the cost is one spam message in the partnerships inbox. To be fair about the edge set: #103, #104 and #106 are no longer unseen, and several cases accept more than one answer because they're judgement calls.
 
 Twelve, or 29, examples prove the plumbing and the obvious cases. They don't prove accuracy on real traffic. For that I'd want a few hundred real past submissions with what happened to them (see the last section).
 
@@ -62,7 +82,7 @@ Twelve, or 29, examples prove the plumbing and the obvious cases. They don't pro
 
 | Situation | What the workflow does |
 |---|---|
-| API down, rate limited or a server error | The SDK retries twice on its own. If it still fails, the lead becomes `needs_review`, gets saved, and is posted to Slack as "needs a person". It is never dropped. |
+| Anthropic down, rate limited or a server error | The SDK retries twice on its own. If it still fails, the same question goes to a backup model from a different company (Gemini Flash through OpenRouter), with the same instructions and the same answer check. The row is flagged `answered_by_backup`. If the backup fails too, or isn't set up, the lead becomes `needs_review`, gets saved, and is posted to Slack as "needs a person". It is never dropped. |
 | Model returns broken output | The answer has to match a fixed shape (category, route, reason, language) with only the allowed values. If it doesn't, it retries once, then `needs_review`. |
 | Answer cut off, or model refuses | Same as above. |
 | Prompt injection (#7) | The text is passed to the model as data inside tags, the instructions say a stranger wrote it, and a stranger can't close those tags early. A keyword check flags it before the AI call. If a flagged message still comes back "hot", it's held for a person and never pinged as hot. |
@@ -84,18 +104,24 @@ Twelve, or 29, examples prove the plumbing and the obvious cases. They don't pro
 - Someone who sends the same injection ten times gets ten AI calls and ten "needs a person" pings. Fine at contact-form volume. At scale it wants a rate limit per email.
 - The injection keyword check only catches obvious English phrasing and a pasted JSON answer. The German one in the edge set got past the keywords, and the model still ignored it. So the model is the main guard and the keywords are a backup.
 - The reply drafts can sound confident about things the agency doesn't do. They're drafts for that reason: nothing gets sent without a person reading it.
-- It sends form data (names, emails, messages) to Anthropic's API. For real use that needs to be covered in the privacy policy and the data processing agreement.
+- It sends form data (names, emails, messages) to Anthropic's API, and during an outage to OpenRouter and Google. For real use that needs to be covered in the privacy policy and the data processing agreements, or the backup stays off.
 
 ## What it costs
 
-Measured from the actual token counts of the runs above, not estimated.
+Measured from real token counts, not estimated. `compare_models.py` ran each model 3 times on both sets (your 12 and my 17), with the same prompt. Raw results are in `comparison/`.
 
-| Model | Triage, per 100 submissions | Reply draft, per hot lead | Your 5 labels |
-|---|---|---|---|
-| Claude Opus 5.5 (default) | about $0.60 | about $0.01 | 5/5 |
-| Claude Haiku 5.5 | about $0.02 | under $0.001 | 5/5 |
+| Model | Your 12, all runs | My 17: categories / routes | Triage per 100 submissions | Per reply draft | Seconds per lead |
+|---|---|---|---|---|---|
+| **Claude Haiku 5.5 (default)** | 12/12 | 17/17 / 16/17 | **$0.02** | $0.0003 | 1.8 |
+| Claude Sonnet 5.5 | 12/12 | 17/17 / 17/17 | $0.34 | $0.005 | 2.6 |
+| Claude Opus 5.5 | 12/12 | 17/17 / 17/17 | $0.66 | $0.012 | 2.8 |
+| Backup: Haiku 5.5 through OpenRouter, not on Anthropic's servers | 12/12 categories, routes 12/12, 12/12, 11/12 | 17/17 / 17, 16, 17 | $0.02 | $0.0004 | 2.6 |
 
-Spam and duplicates skip the AI, so the bill is a bit lower. I kept Opus as the default. At contact-form volume the difference is cents a month, and one hot lead sorted as cold costs more than years of the bill. Haiku is one setting away (`TRIAGE_MODEL` in `.env`) and scored the same on these 12. I'd move to it once it holds up on a bigger labelled set.
+I picked Haiku. It agreed with your 5 labels and every category in every run, it's the fastest, and it costs about 40 times less than Opus. Its one miss is the spam routing above. Sonnet and Opus get that one right, but paying 20 to 40 times more to keep one spam message out of the partnerships inbox doesn't make sense.
+
+At contact-form volume all three are cheap: even 1,000 submissions a month is about $0.20 on Haiku and $6.60 on Opus. So the reason for Haiku isn't the bill, it's that the extra model bought nothing measurable here. If the real labelled set (see the last section) shows Haiku missing hot leads that Sonnet catches, I'd switch. It's one line in `.env`.
+
+Spam and duplicates skip the AI, so the actual bill is a bit lower than these numbers.
 
 ## The next step I built: a first-reply draft for every hot lead
 

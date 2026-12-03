@@ -1,0 +1,67 @@
+:fire: *Hot lead #102*: Jamie Reid, VP Growth at Ledgerline (201-500, United Kingdom)
+*Why hot:* VP Growth at a UK Series B B2B payments SaaS company (201-500 staff) wants an agency to scale pipeline-focused paid acquisition in the US; note the contact used a Gmail address.
+*Email:* jamie.reid.growth@gmail.com
+*Their message:* Series B B2B payments SaaS. We want to scale paid acquisition in the US next year and need an agency that understands pipeline, not just clicks.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Scaling Ledgerline's US paid acquisition around pipeline
+> Hi Jamie,
+> 
+> Thanks for reaching out. As I understand it, Ledgerline is planning to scale paid acquisition in the US next year. You want a partner who judges success by qualified pipeline for a B2B payments product rather than by clicks or cheap leads.
+> 
+> For this kind of brief, we usually start by connecting ad platforms to your CRM. That way campaigns are measured and optimised on opportunities and pipeline stages, not top-of-funnel metrics.
+> 
+> Would you be open to a 20-minute call to walk through your goals and current setup? I could do [time option 1] or [time option 2]. Let me know what suits you.
+
+------------------------------------------------------------
+
+:inbox_tray: For operations, #103: Priya Nair, OrbitDesk (priya@orbitdesk.com)
+*Why:* Existing client (OrbitDesk) reporting that the Looker Studio dashboard we built stopped updating Monday; needs support, not sales.
+*Their message:* We're already a client. Our Looker Studio dashboard you built stopped updating on Monday, who should I talk to?
+
+------------------------------------------------------------
+
+:inbox_tray: For operations, #104: Daniel Hoff, no company (d.hoff@web.de)
+*Why:* GDPR data-deletion request from an individual, not a buyer; operations must action it.
+*Their message:* Under GDPR I request that you delete all personal data you hold about me.
+
+------------------------------------------------------------
+
+:fire: *Hot lead #108*: Sofia Marin, Head of Demand Generation at Quantaflow (201-500, Netherlands)
+*Why hot:* Head of Demand Gen at a 201-500 person Series C B2B SaaS in the Netherlands needs help fixing paid LinkedIn/Google attribution (the message repeats one sentence many times, likely a paste glitch).
+*Email:* s.marin@quantaflow.com
+*Their message:* We're a Series C B2B SaaS. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn and Google for our pipeline but attribution is a mess. We run paid LinkedIn 
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Untangling attribution across LinkedIn and Google for Quantaflow
+> Hi Sofia,
+> 
+> Thanks for reaching out. It sounds like Quantaflow is putting real budget into paid LinkedIn and Google to build pipeline, but you can't clearly see which channel and campaign is actually driving opportunities, which makes it hard to decide where to spend next.
+> 
+> We usually start by auditing how tracking, UTMs and CRM data connect across both platforms, then agree on an attribution approach that fits a longer B2B sales cycle.
+> 
+> Would you be open to a 20-minute call to walk through your current setup? I could do [OPTION 1: day/time CET] or [OPTION 2: day/time CET].
+
+------------------------------------------------------------
+
+:fire: *Hot lead #115*: Katrin Vogel, VP Marketing at Datenwerk (201-500, Germany)
+*Why hot:* VP Marketing at a 201-500 person Series B+ B2B SaaS in Germany whose LinkedIn paid campaigns stopped producing pipeline; wants a call next week.
+*Email:* k.vogel@datenwerk.io
+*Their message:* Wir sind ein B2B-SaaS-Unternehmen nach der Series B und unsere LinkedIn-Kampagnen liefern keine Pipeline mehr. Können wir nächste Woche sprechen?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Ihre LinkedIn-Kampagnen und die Pipeline – kurzes Gespräch nächste Woche?
+> Hallo Frau Vogel,
+> 
+> vielen Dank für Ihre Nachricht. Wenn ich Sie richtig verstehe, laufen Ihre LinkedIn-Kampagnen bei Datenwerk zwar weiter, bringen aber seit der Series B kaum noch qualifizierte Opportunities in die Pipeline – gerade in einer Wachstumsphase, in der die Erwartungen an Marketing steigen, ist das besonders ärgerlich.
+> 
+> In solchen Fällen schauen wir uns üblicherweise zuerst Targeting, Angebot und Übergabe an den Vertrieb gemeinsam an, um herauszufinden, an welcher Stelle zwischen Klick und Opportunity die Wirkung verloren geht.
+> 
+> Gerne sprechen wir nächste Woche 20 Minuten darüber. Passt Ihnen [Termin 1] oder [Termin 2]?
+> 
+> Viele Grüße
+
+_In English (not part of the reply): The reply acknowledges that Datenwerk's LinkedIn campaigns no longer generate pipeline after their Series B, explains the agency typically reviews targeting, offer and sales handoff to find where impact is lost, and proposes a 20-minute call next week with two placeholder time slots._
+
+------------------------------------------------------------
+

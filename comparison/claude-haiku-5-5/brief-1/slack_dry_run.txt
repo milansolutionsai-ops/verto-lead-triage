@@ -1,0 +1,53 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* Series C data platform (201-500 employees, US) with VP Marketing asking for paid media and attribution help after LinkedIn CPL doubled, a clear fit for the agency.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Fernbrook's EMEA launch and LinkedIn lead costs
+> Hi Sarah,
+> 
+> Thanks for reaching out. Launching a data platform into EMEA next quarter while your LinkedIn cost per lead has doubled since summer, and not being able to see which campaigns actually drive pipeline, is a difficult spot to be in, especially with a launch on the calendar.
+> 
+> We usually start by tying paid spend to pipeline in the CRM so the attribution question gets answered before we change budgets, then shift spend toward the channels and audiences that hold up.
+> 
+> Would you be open to a 20-minute call? I have [Option 1: day and time] or [Option 2: day and time]. Happy to work around your schedule.
+> 
+> Best regards,
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at Quillstack, a 201-500 employee German company, needs a tracking and attribution audit because HubSpot and GA4 data don't match, which is a core agency service.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: HubSpot and GA4 numbers not matching
+> Hallo Frau Wagner,
+> 
+> vielen Dank für Ihre Nachricht. Dass HubSpot und GA4 nicht übereinstimmen und Ihr Vertrieb deshalb den Marketingdaten nicht mehr traut, ist ein Problem, das viele Revenue-Teams vor der Jahresplanung beschäftigt. Wir beginnen üblicherweise mit einem Audit der Tracking-Implementierung und der Attributionslogik, um zu klären, wo die Abweichungen entstehen, bevor Änderungen vorgenommen werden.
+> 
+> Hätten Sie Zeit für ein 20-minütiges Gespräch? Wir könnten [Option 1: Wochentag, Datum, Uhrzeit] oder [Option 2: Wochentag, Datum, Uhrzeit] vorschlagen. Gern passen wir uns auch an Ihren Kalender an.
+> 
+> Viele Grüße
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* Payfolio, a Series B fintech SaaS with 51-200 staff led by a CMO, wants LinkedIn ABM campaigns for the UK market and asks for a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: LinkedIn ABM for the UK market
+> Здравейте, Георги,
+> 
+> Благодарим за съобщението. Разбрахме, че Payfolio е fintech SaaS компания след Series B и търсите партньор, който да изгради LinkedIn ABM кампании за пазара във Великобритания, с ясен фокус върху правилните акаунти и роли. Това е задача, в която съгласуването на таргетинга с продажбите и бързото тестване на послания обикновено прави най-голяма разлика, и именно така подхождаме към подобни проекти.
+> 
+> С удоволствие бих поговорил с вас следващата седмица. Може ли разговор от 20 минути в [ВРЕМЕ 1] или в [ВРЕМЕ 2]? Моля, кажете кое време ви подхожда повече.
+
+_In English (not part of the reply): Thanks Georgi for his message, we understand Payfolio needs a UK LinkedIn ABM partner, briefly describe our usual approach, and propose a 20-minute call with two time options next week._
+
+------------------------------------------------------------
+

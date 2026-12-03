@@ -1,0 +1,53 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* Series C data platform (201-500 employees, US) with a VP Marketing asking for paid media and attribution help after LinkedIn CPL doubled, fitting the ideal client profile.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Fernbrook's LinkedIn costs and campaign attribution
+> Hi Sarah,
+> 
+> Thanks for reaching out. It sounds like two problems are colliding: LinkedIn cost per lead has doubled since summer, and right now you can't tie individual campaigns to pipeline, which makes it hard to know where budget should go, especially with the EMEA launch coming next quarter.
+> 
+> We usually start by connecting campaign spend to CRM opportunities so you can see which channels actually move deals, then adjust paid targeting and creative based on that data rather than on cost per lead alone.
+> 
+> Would you be open to a 20-minute call to walk through your current setup? I have two options: [Time option 1] or [Time option 2]. Happy to take whichever works better for you.
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at a 201-500 employee German company (likely B2B SaaS, EU) needs a tracking and attribution audit because HubSpot and GA4 data don't match, a clear fit for our services.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Fixing HubSpot and GA4 attribution before 2027 planning
+> Hallo Frau Wagner,
+> 
+> vielen Dank für Ihre Nachricht. Wenn HubSpot und GA4 dauerhaft unterschiedliche Zahlen liefern, verliert das Vertrauen zwischen Sales und Marketing schnell, und genau das klingt bei Quillstack nach der eigentlichen Hürde. Wir gehen solche Fälle üblicherweise so an, dass wir zuerst das Tracking und die Datenübergaben prüfen, die Abweichungen Quelle für Quelle nachvollziehen und danach ein gemeinsames Attributionsmodell festlegen, auf das beide Teams sich verlassen können.
+> 
+> Für ein erstes Gespräch von 20 Minuten würde ich mich freuen. Hätten Sie [Zeitoption 1] oder [Zeitoption 2] Zeit?
+> 
+> Viele Grüße
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* Payfolio, a Series B fintech SaaS company with 51-200 staff (EU-based), CMO wants LinkedIn ABM campaigns for the UK market and a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: LinkedIn ABM for the UK market
+> Здравейте, Георги,
+> 
+> Благодаря за съобщението. Разбирам, че Payfolio е fintech SaaS след Series B и търсите партньор, който да ви помогне с LinkedIn ABM кампании, насочени към клиенти във Великобритания, а най-важното е кампаниите да достигат точните решаващи лица в целевите акаунти.
+> 
+> Обикновено подхождаме към такива задачи, като първо дефинираме целевия списък от компании и роли, после изграждаме съобщения за всеки сегмент и измерваме резултатите по разговори с потенциални клиенти, а не само по кликвания.
+> 
+> Бихте ли отделили 20 минути за кратко обаждане следващата седмица? Предлагам [ДЕН И ЧАС 1] или [ДЕН И ЧАС 2], но ако е по-удобно, с радост ще приспособя времето.
+
+_In English (not part of the reply): Thanks Georgi for his message, restates that Payfolio wants a LinkedIn ABM partner for UK fintech outreach, briefly describes the agency's usual account-targeting approach, and proposes a 20-minute call next week with two placeholder time slots._
+
+------------------------------------------------------------
+

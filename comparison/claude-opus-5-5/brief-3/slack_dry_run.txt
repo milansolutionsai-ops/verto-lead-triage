@@ -1,0 +1,57 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* VP Marketing at a 201-500 person Series C US data platform needs paid media and attribution help ahead of an EMEA launch.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Paid media and attribution for Fernbrook's EMEA launch
+> Hi Sarah,
+> 
+> Thanks for reaching out. It sounds like you're dealing with two connected problems right now. Your LinkedIn cost per lead has doubled since summer, and you can't yet see which campaigns are actually turning into pipeline. That gets harder to fix once you add new EMEA markets next quarter.
+> 
+> We usually start by connecting campaign data to your CRM pipeline stages. That way, paid decisions are based on revenue impact rather than lead volume. Then we restructure targeting and spend around what the data shows.
+> 
+> Would you have 20 minutes for a call? I could do [Option 1: day/time] or [Option 2: day/time].
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at a 201-500 person German company (likely B2B SaaS) needs a tracking audit and attribution fix before 2027 planning, a clear fit and ready to talk.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: HubSpot and GA4 tracking audit before 2027 planning
+> Hi Marta,
+> 
+> thanks for reaching out. If I read you right, HubSpot and GA4 report different numbers for the same funnel, and that gap has cost marketing its credibility with sales, which is a hard place to start 2027 planning from.
+> 
+> We usually begin by mapping how each system captures sessions, contacts and conversions, then trace where definitions and tracking diverge before changing any attribution logic.
+> 
+> Could we do a 20-minute call to walk through your current setup? Would [Option 1: day/time] or [Option 2: day/time] work for you?
+> 
+> Best regards,
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* CMO of Payfolio, a post-Series B fintech SaaS (51-200 staff) in the EU, wants LinkedIn ABM campaigns for the UK market and asks for a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* LinkedIn ABM за пазара във Великобритания – разговор следващата седмица
+> Здравейте, Георги,
+> 
+> Благодаря за съобщението. Разбирам, че след Series B Payfolio иска да навлезе по-целенасочено на пазара във Великобритания и търсите партньор, който да изгради и води LinkedIn ABM кампании към конкретни целеви компании и вземащи решения.
+> 
+> Обикновено започваме с ясно дефиниране на списъка с целеви акаунти и ролите в тях, след което изграждаме послания и последователност от кампании, съгласувани с вашия sales екип.
+> 
+> С удоволствие ще се чуем следващата седмица за 20 минути. Удобно ли ви е [ден и час 1] или [ден и час 2]?
+> 
+> Поздрави,
+
+_In English (not part of the reply): The reply acknowledges Payfolio's post-Series B push into the UK via LinkedIn ABM, briefly describes the agency's usual approach (target account list, roles, aligned messaging with sales), and proposes a 20-minute call next week with two placeholder time options._
+
+------------------------------------------------------------
+

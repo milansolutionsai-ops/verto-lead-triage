@@ -1,0 +1,57 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* VP Marketing at a 201-500 person Series C US data platform needs paid media and attribution help ahead of an EMEA launch.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Paid media and attribution for Fernbrook's EMEA launch
+> Hi Sarah,
+> 
+> Thanks for reaching out. From your note, you have two problems landing at once. Your LinkedIn cost per lead has doubled since summer, and you can't see which campaigns actually turn into pipeline. Both get more urgent with the EMEA launch next quarter.
+> 
+> We usually start by connecting ad platform data to your CRM so spend is judged against pipeline rather than lead volume. Then we restructure campaigns based on what that data shows.
+> 
+> Would you be open to a 20-minute call to walk through your current setup? I could do [Option 1: day/time] or [Option 2: day/time]. Let me know what works.
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at a 201-500 person German company needs a tracking audit and attribution fix (HubSpot vs GA4 mismatch) before 2027 planning.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: HubSpot/GA4-Abgleich und Attribution vor der 2027-Planung
+> Hallo Frau Wagner,
+> 
+> vielen Dank für Ihre Nachricht. Wenn HubSpot und GA4 dauerhaft unterschiedliche Zahlen liefern, leidet nicht nur das Reporting, sondern vor allem das Vertrauen zwischen Sales und Marketing. Gerade vor der 2027-Planung ist das ein echtes Problem.
+> 
+> In solchen Fällen beginnen wir meist mit einem Audit des gesamten Trackings: Events, UTM-Logik, Formular- und CRM-Übergaben. Danach legen wir gemeinsam eine Attributionslogik fest, die beide Teams nachvollziehen können.
+> 
+> Hätten Sie Zeit für ein 20-minütiges Gespräch? Zum Beispiel am [Termin 1] oder am [Termin 2].
+> 
+> Viele Grüße
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* CMO of Payfolio, a post-Series B fintech SaaS (51-200 staff), wants a LinkedIn ABM partner for the UK market and asks for a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* LinkedIn ABM кампании за Payfolio във Великобритания
+> Здравейте, Георги,
+> 
+> Благодаря за съобщението. Разбирам, че след Series B Payfolio търси партньор, който да изгради LinkedIn ABM кампании за навлизане и растеж на британския пазар, където fintech купувачите са внимателни и цикълът на продажба е по-дълъг.
+> 
+> Обикновено започваме с ясно дефиниран списък от целеви компании и роли, след което изграждаме послания и формати, съобразени с всеки етап от решението на купувача.
+> 
+> С удоволствие ще се чуем следващата седмица за 20 минути. Удобно ли ви е [ден/час – вариант 1] или [ден/час – вариант 2]?
+> 
+> Поздрави,
+
+_In English (not part of the reply): The reply acknowledges Payfolio's post-Series B need for a LinkedIn ABM partner for the UK market, briefly explains the agency's approach of starting from a defined target-account list with stage-tailored messaging, and proposes a 20-minute call next week with two placeholder time slots._
+
+------------------------------------------------------------
+

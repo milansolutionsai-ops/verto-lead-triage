@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "backup_model": "anthropic/claude-haiku-5.5",
+  "simulated_outage": false,
+  "submissions": 12,
+  "sent_to_ai": 10,
+  "backup_calls": 0,
+  "triage_cost_usd": 0.00165,
+  "draft_cost_usd": 0.00081,
+  "drafts": 3,
+  "triage_cost_per_100_usd": 0.0165,
+  "cost_per_draft_usd": 0.00027,
+  "seconds": 20.2,
+  "triage_tokens": {
+    "input_tokens": 12140,
+    "output_tokens": 865,
+    "backup_input_tokens": 0,
+    "backup_output_tokens": 0,
+    "backup_calls": 0
+  },
+  "draft_tokens": {
+    "input_tokens": 2135,
+    "output_tokens": 1186,
+    "backup_input_tokens": 0,
+    "backup_output_tokens": 0,
+    "backup_calls": 0
+  }
+}

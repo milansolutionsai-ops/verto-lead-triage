@@ -1,0 +1,57 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* VP Marketing at a 201-500 person Series C US data platform needs paid media and attribution help ahead of an EMEA launch.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Paid media + attribution for Fernbrook's EMEA launch
+> Hi Sarah,
+> 
+> Thanks for reaching out. From your note, LinkedIn cost per lead has doubled since summer, and you can't see which campaigns actually create pipeline. That's a hard spot to be in right before an EMEA launch next quarter, when you'll need to know where to put budget.
+> 
+> In cases like this, we usually start by connecting ad data to CRM pipeline stages. Once that link is in place, we restructure campaigns around what the numbers show is working.
+> 
+> Would you have 20 minutes for a call? I could do [Option 1: day/time] or [Option 2: day/time]. Let me know what suits you.
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at a 201-500 person German company needs a tracking audit and attribution fix (HubSpot vs GA4 mismatch) ahead of 2027 planning.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Aligning HubSpot and GA4 before 2027 planning
+> Hi Marta,
+> 
+> thanks for reaching out. It sounds like the core issue is less about any single report and more about trust: HubSpot and GA4 tell different stories, so sales no longer relies on marketing's numbers, and you want that settled before 2027 planning starts.
+> 
+> We usually begin with a tracking audit that maps how each system captures sources, sessions and conversions, pinpoint where definitions and implementation diverge, and then agree on one attribution logic both teams can work from.
+> 
+> Could we set up a 20-minute call to understand your setup? Would [Option 1: day/time] or [Option 2: day/time] work for you?
+> 
+> Best regards,
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* CMO of Payfolio, a post-Series B fintech SaaS (51-200 staff), wants LinkedIn ABM campaigns for the UK market and asks for a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* LinkedIn ABM кампании за Payfolio във Великобритания
+> Здравейте, Георги,
+> 
+> Благодаря за съобщението. Разбирам, че след Series B Payfolio търси партньор, който да изгради LinkedIn ABM кампании за навлизане в пазара във Великобритания, където fintech купувачите са конкурентна и внимателно таргетирана аудитория.
+> 
+> Обикновено започваме с ясно дефиниране на целевите акаунти и ролите в купувателния комитет, след което изграждаме послания и формати, съобразени с всеки етап от решението им.
+> 
+> С удоволствие ще се чуем следващата седмица за 20 минути. Удобно ли ви е [ден/час – вариант 1] или [ден/час – вариант 2]?
+> 
+> Поздрави,
+
+_In English (not part of the reply): The reply acknowledges Payfolio's need for a LinkedIn ABM partner for UK market entry after Series B, briefly explains the agency's account-and-buying-committee-first approach, and proposes a 20-minute call next week with two placeholder time slots._
+
+------------------------------------------------------------
+

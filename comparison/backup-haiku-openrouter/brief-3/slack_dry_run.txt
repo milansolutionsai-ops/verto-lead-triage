@@ -1,0 +1,47 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* Series C data platform (201-500 staff, US) with VP Marketing asking for paid media and attribution help after LinkedIn cost per lead doubled, a clear fit.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Paid campaigns and attribution for your EMEA launch
+> Hi Sarah,
+> 
+> Thanks for reaching out. It sounds like two problems are colliding: LinkedIn cost per lead has roughly doubled since summer, and you can't yet tell which campaigns are actually producing pipeline, which makes it hard to know where to cut or scale before the EMEA launch next quarter.
+> 
+> We usually start by tying paid spend to pipeline through clean conversion tracking and a simple attribution model, then reallocating budget toward the channels that hold up. We can tailor that approach to a B2B data platform entering a new region.
+> 
+> Would you be open to a 20-minute call? I have [Time option 1] or [Time option 2] available. Let me know which works best, or suggest another time.
+> 
+> Best regards
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at Quillstack, a 201-500 employee German company, needs attribution and tracking fixes (HubSpot vs GA4 mismatch) before 2027 planning, which the agency sells.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Your HubSpot and GA4 attribution gap
+> Hallo Marta,
+> 
+> danke für Ihre Nachricht. Wenn HubSpot und GA4 nie dieselben Zahlen zeigen und Sales deshalb den Marketingdaten nicht mehr traut, ist das ein lösbares, aber oft unterschätztes Problem, und eine saubere Grundlage vor der Planung für 2027 ist genau richtig. Unser Team geht bei solchen Fällen üblicherweise so vor, dass wir zuerst das Tracking und die Quelle jeder Conversion prüfen, dann die Attributionslogik zwischen beiden Systemen abgleichen und zuletzt ein gemeinsames Reporting festlegen, dem Marketing und Sales vertrauen.
+> 
+> Hätten Sie Zeit für ein 20-minütiges Gespräch? Passende Termine wären [Termin Option 1] oder [Termin Option 2]. Gern nennen Sie auch einen anderen Zeitpunkt, der Ihnen besser passt.
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* Series B fintech SaaS CMO (51-200 staff, Bulgaria-based, selling into the UK) wants LinkedIn ABM campaigns and asks for a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: LinkedIn ABM кампании за Великобритания
+> Здравейте, Георги, благодаря за съобщението. Разбирам, че Payfolio, като fintech SaaS след Series B, търси партньор, който да пренесе LinkedIn ABM кампаниите ви на британския пазар, където целевите ви акаунти още не ви познават. Обикновено при такава задача първо дефинираме точния списък от компании и роли, после изграждаме съобщенията и последователността за всеки сегмент и измерваме успеха по качествени срещи, а не по кликвания. Може ли да се чуем за 20 минути? Предлагаме [ден и час – вариант 1] или [ден и час – вариант 2], като ще приспособим според вашия график.
+
+_In English (not part of the reply): Thanks Georgi, acknowledges his need for LinkedIn ABM campaigns in the UK, outlines the usual approach, and proposes a 20-minute call with two time placeholders._
+
+------------------------------------------------------------
+

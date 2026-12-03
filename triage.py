@@ -9,14 +9,16 @@ What happens to each submission, in order:
          |
     [2] Claude sorts it: hot / warm / cold / not_a_lead + route + one-sentence reason
          |
-    [3] safety guards: broken answer, API down, injection that says "hot"  ->  needs_review
+    [3] safety guards: broken answer, injection that says "hot"  ->  needs_review
+        Anthropic down? -> backup through OpenRouter (same model, other servers), else needs_review
          |
     [4] save every result to results/results.json and results/results.csv
          |
     [5] hot leads only: Claude drafts a first reply  ->  Slack (a person approves and sends)
 
-Run:  python triage.py            (uses .env for the API key and Slack webhook)
-      python triage.py --no-slack (writes what would be posted to results/slack_dry_run.txt)
+Run:  python triage.py                    (uses .env for the API keys and Slack webhook)
+      python triage.py --no-slack         (writes what would be posted to results/slack_dry_run.txt)
+      python triage.py --simulate-outage  (pretends Anthropic is down, the backup answers)
 """
 
 import argparse
@@ -25,6 +27,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -51,14 +54,26 @@ def load_env(path: Path = ROOT / ".env") -> None:
             key, value = line.split("=", 1)
             value = value.strip().strip('"').strip("'")
             if value:
-                os.environ.setdefault(key.strip(), value)
+                os.environ[key.strip()] = value  # this project's .env wins over machine-wide variables
 
 
 # Price per million tokens in USD: (input, output). Used to report real cost from real usage.
+# Haiku's price is for prompts under 100K tokens; ours are about 1,200.
 PRICES = {
     "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
+    "anthropic/claude-haiku-5.5": (0.10, 0.50),  # the backup: same model, through OpenRouter
+    "google/gemini-3.8-flash": (0.825, 4.125),   # optional backup from a different company
 }
+DEFAULT_MODEL = "claude-haiku-5-5"
+DEFAULT_BACKUP_MODEL = "anthropic/claude-haiku-5.5"
+
+
+def new_usage() -> dict:
+    """Token counts for one call, kept apart for Claude and the backup provider because they cost differently."""
+    return {"input_tokens": 0, "output_tokens": 0, "backup_input_tokens": 0, "backup_output_tokens": 0,
+            "backup_calls": 0}
 
 
 # ---------------------------------------------------------------------------
@@ -94,7 +109,8 @@ Categories:
 - not_a_lead: not trying to buy anything (students, job applicants, vendors pitching to us, spam).
 
 Routes: sales (every hot or warm lead), hr (job applicants and recruiters offering candidates),
-partnerships (other agencies or vendors pitching to us), operations (not a lead, but a person must
+partnerships (a real agency or vendor proposing to work with us; mass spam offers such as
+cheap backlinks from an anonymous sender go nowhere), operations (not a lead, but a person must
 act: an existing client with a problem, a privacy or data-deletion request, a legal or billing
 matter), nowhere (the rest). A cold lead goes to nowhere, with one exception:
 if it asks for a specific document or answer that only a person can give (a questionnaire,
@@ -179,8 +195,10 @@ def person_keys(sub: dict) -> set[str]:
 #   - Network down / rate limit / server error: the SDK already retries twice, then we give up.
 #   - Answer that does not fit the shape in BLOCK 1: we retry once, then give up.
 # ---------------------------------------------------------------------------
-def ask_claude(client, model: str, instructions: str, user_text: str, shape, effort: str = "low"):
-    usage = {"input_tokens": 0, "output_tokens": 0}
+def ask_anthropic(client, model: str, instructions: str, user_text: str, shape, effort: str):
+    """Returns (answer, usage, error, outage). outage=True means Anthropic itself could not answer,
+    which is the case where trying the backup provider makes sense."""
+    usage = new_usage()
     last_error = "unknown"
     for attempt in (1, 2):
         try:
@@ -196,11 +214,11 @@ def ask_claude(client, model: str, instructions: str, user_text: str, shape, eff
                 anthropic.NotFoundError, anthropic.BadRequestError):
             raise  # bad key, no credit, wrong model name: every lead would fail the same way, so stop loudly
         except anthropic.RateLimitError as e:
-            return None, usage, f"rate limited after SDK retries: {e.status_code}"
+            return None, usage, f"rate limited after SDK retries: {e.status_code}", True
         except anthropic.APIStatusError as e:
-            return None, usage, f"API error {e.status_code}"
+            return None, usage, f"API error {e.status_code}", True
         except anthropic.APIConnectionError:
-            return None, usage, "could not reach the API"
+            return None, usage, "could not reach the API", True
         except Exception as e:  # the answer came back but did not fit the shape
             last_error = f"broken model output ({type(e).__name__})"
             continue
@@ -209,15 +227,83 @@ def ask_claude(client, model: str, instructions: str, user_text: str, shape, eff
         usage["output_tokens"] += response.usage.output_tokens
 
         if response.stop_reason == "refusal":
-            return None, usage, "model refused"
+            return None, usage, "model refused", False
         if response.stop_reason == "max_tokens":
             last_error = "answer was cut off"
             continue
         if response.parsed_output is None:
             last_error = "broken model output (nothing parsed)"
             continue
-        return response.parsed_output, usage, None
+        return response.parsed_output, usage, None, False
+    return None, usage, f"{last_error}, after 2 attempts", False
+
+
+# ---------------------------------------------------------------------------
+# BLOCK 3b: a backup provider, for when Anthropic itself is down
+# If Claude can't be reached (network, outage, overloaded, rate limited) and OPENROUTER_API_KEY
+# is set, the same question goes through OpenRouter. By default it asks the same Haiku model but
+# tells OpenRouter not to use Anthropic's own servers, so it runs on Amazon Bedrock or Google
+# Vertex instead. Same model means the accuracy measured here still holds. BACKUP_MODEL can point
+# at another company's model instead (e.g. google/gemini-3.8-flash) for a full provider outage.
+# Same instructions, same answer shape, checked the same way. The row is flagged so anyone can
+# see which leads the backup sorted. Without the key, an outage means needs_review.
+# ---------------------------------------------------------------------------
+BACKUP = {"model": None, "key": None, "simulate_outage": False}  # filled in by main()
+
+
+def ask_backup(instructions: str, user_text: str, shape):
+    schema = shape.model_json_schema()
+    schema["additionalProperties"] = False  # the provider must return exactly these fields
+    body = json.dumps({
+        "model": BACKUP["model"], "max_tokens": 2000,
+        # an Anthropic model through OpenRouter must not go back to Anthropic's own (down) API
+        **({"provider": {"ignore": ["anthropic"]}} if BACKUP["model"].startswith("anthropic/") else {}),
+        "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": user_text}],
+        "response_format": {"type": "json_schema",
+                            "json_schema": {"name": shape.__name__, "strict": True, "schema": schema}},
+    }).encode("utf-8")
+    usage = {"input_tokens": 0, "output_tokens": 0}
+    last_error = "unknown"
+    for attempt in (1, 2):
+        req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=body,
+                                     headers={"Authorization": f"Bearer {BACKUP['key']}",
+                                              "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read())
+        except Exception as e:  # backup down too, bad key, no credit
+            last_error = f"backup unreachable ({type(e).__name__})"
+            continue
+        tokens = data.get("usage") or {}
+        usage["input_tokens"] += tokens.get("prompt_tokens", 0)
+        usage["output_tokens"] += tokens.get("completion_tokens", 0)
+        try:
+            text = data["choices"][0]["message"]["content"].strip()
+            text = text.removeprefix("```json").removeprefix("```").removesuffix("```")
+            return shape.model_validate_json(text), usage, None  # the same shape check as Claude's answers
+        except Exception as e:
+            last_error = f"backup gave broken output ({type(e).__name__})"
     return None, usage, f"{last_error}, after 2 attempts"
+
+
+def ask_claude(client, model: str, instructions: str, user_text: str, shape, effort: str = "low"):
+    """Claude first. If Anthropic is down and a backup is set up, the backup answers instead.
+    Returns (answer, usage, error); error is None when either one gave a usable answer."""
+    if BACKUP["simulate_outage"]:  # demo switch: pretend Anthropic is down
+        usage, error, outage = new_usage(), "simulated outage", True
+    else:
+        answer, usage, error, outage = ask_anthropic(client, model, instructions, user_text, shape, effort)
+        if not error:
+            return answer, usage, None
+    if not (outage and BACKUP["model"]):
+        return None, usage, error
+    answer, backup_usage, backup_error = ask_backup(instructions, user_text, shape)
+    usage["backup_input_tokens"] += backup_usage["input_tokens"]
+    usage["backup_output_tokens"] += backup_usage["output_tokens"]
+    usage["backup_calls"] += 1
+    if backup_error:
+        return None, usage, f"Claude: {error}; backup: {backup_error}"
+    return answer, usage, None
 
 
 def as_json(sub: dict) -> str:
@@ -244,7 +330,7 @@ def triage_one(client, model: str, sub: dict, seen: dict) -> tuple[dict, dict]:
         "category": None, "route": None, "reason": "", "language": "",
         "flags": [], "needs_review": False, "sent_to_ai": False,
     }
-    usage = {"input_tokens": 0, "output_tokens": 0}
+    usage = new_usage()
 
     # Rule: spam never reaches the model.
     if looks_like_spam(sub):
@@ -281,6 +367,8 @@ def triage_one(client, model: str, sub: dict, seen: dict) -> tuple[dict, dict]:
 
     result.update(category=answer.category, route=answer.route,
                   reason=answer.reason, language=answer.language)
+    if usage["backup_calls"]:
+        result["flags"].append("answered_by_backup")
 
     # Guard: the shape is checked by the SDK, but the business rule is checked here.
     # Every hot or warm lead belongs to sales, whatever route the model picked.
@@ -399,15 +487,19 @@ def save(results: list) -> None:
 
 def cost_usd(model: str, usage: dict) -> float:
     price_in, price_out = PRICES.get(model, (0.0, 0.0))
-    return usage["input_tokens"] / 1e6 * price_in + usage["output_tokens"] / 1e6 * price_out
+    backup_in, backup_out = PRICES.get(BACKUP["model"] or "", (0.0, 0.0))
+    return (usage["input_tokens"] / 1e6 * price_in + usage["output_tokens"] / 1e6 * price_out
+            + usage["backup_input_tokens"] / 1e6 * backup_in + usage["backup_output_tokens"] / 1e6 * backup_out)
 
 
 def main() -> int:
     load_env()
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default=str(ROOT / "data" / "submissions.json"))
-    parser.add_argument("--model", default=os.environ.get("TRIAGE_MODEL", "claude-opus-5-5"))
+    parser.add_argument("--model", default=os.environ.get("TRIAGE_MODEL", DEFAULT_MODEL))
     parser.add_argument("--no-slack", action="store_true", help="write Slack posts to a file instead")
+    parser.add_argument("--simulate-outage", action="store_true",
+                        help="pretend Anthropic is down, so every answer comes from the backup provider")
     parser.add_argument("--out", default="results", help="folder for the results files")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")  # names in Cyrillic etc. must not crash the console on Windows
@@ -417,10 +509,16 @@ def main() -> int:
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("ANTHROPIC_API_KEY is missing. Put it in .env (see .env.example).")
         return 1
+    if os.environ.get("OPENROUTER_API_KEY"):
+        BACKUP.update(model=os.environ.get("BACKUP_MODEL", DEFAULT_BACKUP_MODEL), key=os.environ["OPENROUTER_API_KEY"])
+    BACKUP["simulate_outage"] = args.simulate_outage
+    if args.simulate_outage and not BACKUP["model"]:
+        print("--simulate-outage needs OPENROUTER_API_KEY in .env, otherwise there is no backup to fall back to.")
+        return 1
 
     global RESULTS_DIR
     RESULTS_DIR = ROOT / args.out
-    RESULTS_DIR.mkdir(exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (RESULTS_DIR / "slack_dry_run.txt").unlink(missing_ok=True)  # slack_failed.txt is kept on purpose
 
     client = anthropic.Anthropic()  # retries network errors and 429/5xx twice on its own
@@ -429,8 +527,8 @@ def main() -> int:
 
     seen = {}  # people seen in this batch, to catch resends
     results = []
-    triage_usage = {"input_tokens": 0, "output_tokens": 0}
-    draft_usage = {"input_tokens": 0, "output_tokens": 0}
+    triage_usage, draft_usage = new_usage(), new_usage()
+    started = time.monotonic()
 
     for position, raw in enumerate(submissions, start=1):
         try:
@@ -449,7 +547,7 @@ def main() -> int:
                       "category": "needs_review", "route": "sales", "language": "", "needs_review": True,
                       "reason": f"The workflow hit an error on this row ({type(e).__name__}), a person should sort it.",
                       "flags": ["processing_error"], "sent_to_ai": False}
-            usage = {"input_tokens": 0, "output_tokens": 0}
+            usage = new_usage()
         for k in triage_usage:
             triage_usage[k] += usage[k]
 
@@ -479,9 +577,20 @@ def main() -> int:
     sent = sum(r["sent_to_ai"] for r in results)
     drafts = sum(1 for r in results if r.get("reply_draft"))
     t_cost, d_cost = cost_usd(args.model, triage_usage), cost_usd(args.model, draft_usage)
-    print(f"\nModel: {args.model}")
+    seconds = time.monotonic() - started
+    (RESULTS_DIR / "summary.json").write_text(json.dumps({
+        "model": args.model, "backup_model": BACKUP["model"], "simulated_outage": args.simulate_outage,
+        "submissions": len(results), "sent_to_ai": sent, "backup_calls": triage_usage["backup_calls"],
+        "triage_cost_usd": round(t_cost, 5), "draft_cost_usd": round(d_cost, 5), "drafts": drafts,
+        "triage_cost_per_100_usd": round(t_cost / sent * 100, 4) if sent else None,
+        "cost_per_draft_usd": round(d_cost / drafts, 5) if drafts else None,
+        "seconds": round(seconds, 1), "triage_tokens": triage_usage, "draft_tokens": draft_usage,
+    }, indent=2), encoding="utf-8")
+    print(f"\nModel: {args.model}" + (f" (backup: {BACKUP['model']}, used {triage_usage['backup_calls']}x)"
+                                     if BACKUP["model"] else " (no backup provider set)"))
     print(f"Triage: {sent} of {len(results)} sent to the AI, ${t_cost:.4f} "
-          f"({triage_usage['input_tokens']} in / {triage_usage['output_tokens']} out tokens)")
+          f"({triage_usage['input_tokens'] + triage_usage['backup_input_tokens']} in / "
+          f"{triage_usage['output_tokens'] + triage_usage['backup_output_tokens']} out tokens)")
     print(f"Reply drafts: {drafts}, ${d_cost:.4f}")
     if sent:
         per_100 = (t_cost / sent) * 100

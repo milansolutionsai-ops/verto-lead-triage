@@ -1,53 +1,51 @@
 :fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
-*Why hot:* VP Marketing at a 201-500 person Series C US data platform needs paid media and attribution help ahead of an EMEA launch.
+*Why hot:* Series C data platform (201-500 staff, US) with VP Marketing asking for paid media and attribution help after LinkedIn CPL doubled, exactly the agency's core services.
 *Email:* sarah.klein@fernbrook.io
 *Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
 
 *Draft first reply (NOT sent. Edit, then send it yourself):*
-> *Subject:* Re: Paid media and attribution for Fernbrook's EMEA launch
+> *Subject:* Re: Fernbrook's EMEA launch and LinkedIn lead costs
 > Hi Sarah,
 > 
-> Thanks for reaching out. It sounds like two issues are colliding at a bad moment. Your LinkedIn cost per lead has doubled since summer, and you can't connect campaigns to pipeline. That's hard to fix while you're also getting ready to launch in EMEA next quarter.
+> Thanks for reaching out. Launching a data platform into EMEA next quarter is a big move, and it's hard to plan that well when LinkedIn cost per lead has doubled since summer and you can't yet see which campaigns are actually producing pipeline. That gap between spend and attribution is the core issue to solve first.
 > 
-> We usually start by fixing tracking and CRM attribution, so spend decisions rest on pipeline data. After that, we restructure paid campaigns around what is actually driving pipeline.
+> We usually start by tying paid activity to pipeline with a clear tracking setup, then shifting budget toward the channels and audiences that convert, and testing regional messaging before scaling spend.
 > 
-> Would you have 20 minutes to talk this through? I could do [OPTION 1: day/time] or [OPTION 2: day/time]. If neither works, send me a time that suits you.
+> Would you be open to a 20-minute call? I have [Time option 1] or [Time option 2] available. Let me know which works best, or suggest another time.
+> 
+> Best regards,
 
 ------------------------------------------------------------
 
 :fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
-*Why hot:* Head of RevOps at a 201-500 person German company needs a tracking audit and attribution fix (HubSpot vs GA4 mismatch) before 2027 planning.
+*Why hot:* Head of RevOps at Quillstack, a 201-500 employee German company, needs attribution and tracking fixes (HubSpot vs GA4 mismatch) before 2027 planning, which the agency sells.
 *Email:* m.wagner@quillstack.com
 *Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
 
 *Draft first reply (NOT sent. Edit, then send it yourself):*
-> *Subject:* Re: HubSpot vs. GA4 discrepancies and attribution before 2027 planning
-> Hi Marta,
+> *Subject:* Re: HubSpot and GA4 mismatch before 2027 planning
+> Hallo Frau Wagner,
 > 
-> Thanks for reaching out. It sounds like the gap between HubSpot and GA4 has become more than a reporting nuisance: sales no longer trusts marketing's numbers, and you need a reliable attribution foundation before 2027 planning starts.
+> vielen Dank für Ihre Nachricht. Wenn HubSpot und GA4 nicht übereinstimmen und das Vertrauen des Vertriebs in die Marketingdaten darunter leidet, ist das ein Problem, das sich vor der Budgetplanung lohnt, bevor man Entscheidungen auf unklaren Zahlen trifft. Wir gehen solche Fälle üblicherweise so an, dass wir zuerst das Tracking prüfen, die Datenquellen gegenüberstellen und dann die Attributionslogik gemeinsam mit Ihrem Team festlegen.
 > 
-> We usually begin with a tracking audit that maps how each system captures sessions, contacts and deals. That shows where the numbers diverge. From there we agree on one attribution logic that both teams can work from.
-> 
-> Would you have 20 minutes for a short call? I could do [Option 1: day/time] or [Option 2: day/time].
+> Hätten Sie Zeit für ein 20-minütiges Gespräch? Mögliche Termine: [Termin 1 einfügen] oder [Termin 2 einfügen]. Gern passe ich mich auch an Ihren Kalender an.
 
 ------------------------------------------------------------
 
 :fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
-*Why hot:* CMO of Payfolio, a post-Series B fintech SaaS (51-200 staff), wants a LinkedIn ABM partner for the UK market and asks for a call next week.
+*Why hot:* Payfolio, a Series B fintech SaaS (51-200 staff, EU-based) whose CMO wants LinkedIn ABM campaigns for the UK market and a call next week.
 *Email:* g.petrov@payfolio.eu
 *Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
 
 *Draft first reply (NOT sent. Edit, then send it yourself):*
-> *Subject:* LinkedIn ABM за британския пазар – кратък разговор следващата седмица
+> *Subject:* Re: LinkedIn ABM for UK fintech market
 > Здравейте, Георги,
 > 
-> Благодаря за съобщението. Разбирам, че Payfolio, след Series B рунда, иска да навлезе по-целенасочено във Великобритания и търси партньор за LinkedIn ABM кампании, насочени към конкретни компании и хората, които взимат решения в тях.
+> Благодарим за съобщението. Разбираме, че след Series B сте във фаза, в която трябва да навлезете на британския пазар с фокусирани подходи и да достигнете точните решаващи лица във фирмите, които ви интересуват, а не широка аудитория. Обикновено подхождаме към такива задачи със сегментиране на целевите акаунти, персонализирани LinkedIn кампании и ясно измерими етапи, които можете да следите заедно с вашия екип.
 > 
-> Обикновено започваме с ясно дефиниране на списъка с целеви акаунти и ролите в тях. След това изграждаме послания и последователност от кампании за всеки етап, в синхрон с вашия продажбен екип.
-> 
-> С удоволствие ще се чуем следващата седмица за 20 минути. Удобно ли ви е [ден/час – вариант 1] или [ден/час – вариант 2]?
+> С удоволствие бихме обсъдили това с вас. Предлагам кратко 20-минутно обаждане: [ВРЕМЕ 1] или [ВРЕМЕ 2]. Кое от двете ви е удобно?
 
-_In English (not part of the reply): The reply acknowledges Payfolio's post-Series B goal of running LinkedIn ABM campaigns for the UK market, briefly explains the agency's approach of defining target accounts and building stage-based messaging aligned with sales, and proposes a 20-minute call next week with two placeholder time slots._
+_In English (not part of the reply): Thanks Georgi for his message, we understand he wants a targeted LinkedIn ABM partner for UK fintech, and we offer a 20-minute call at one of two placeholder times._
 
 ------------------------------------------------------------
 

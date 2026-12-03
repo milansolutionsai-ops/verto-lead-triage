@@ -83,6 +83,44 @@ class FailureHandling(unittest.TestCase):
         self.assertEqual(result["category"], "hot")
 
 
+class BackupProvider(unittest.TestCase):
+    """The backup is replaced by a stand-in too, so these tests never call OpenRouter."""
+
+    def setUp(self):
+        self.real_ask_backup = triage.ask_backup
+        triage.BACKUP.update(model="google/gemini-3.8-flash", key="test", simulate_outage=False)
+
+    def tearDown(self):
+        triage.ask_backup = self.real_ask_backup
+        triage.BACKUP.update(model=None, key=None, simulate_outage=False)
+
+    def backup_answers(self, category):
+        parsed = triage.Triage(category=category, route="sales", reason="backup", language="English")
+        triage.ask_backup = lambda *a: (parsed, {"input_tokens": 100, "output_tokens": 50}, None)
+
+    def test_anthropic_down_the_backup_answers(self):
+        self.backup_answers("hot")
+        client = FakeClient([anthropic.APIConnectionError(request=None)])
+        result, usage = triage.triage_one(client, "m", SUBMISSIONS[1], {})
+        self.assertEqual(result["category"], "hot")
+        self.assertIn("answered_by_backup", result["flags"])
+        self.assertEqual(usage["backup_calls"], 1)
+
+    def test_both_down_becomes_needs_review(self):
+        triage.ask_backup = lambda *a: (None, {"input_tokens": 0, "output_tokens": 0}, "backup unreachable")
+        client = FakeClient([anthropic.APIConnectionError(request=None)])
+        result, _ = triage.triage_one(client, "m", SUBMISSIONS[1], {})
+        self.assertEqual(result["category"], "needs_review")
+        self.assertIn("backup", result["reason"])
+
+    def test_broken_output_is_not_sent_to_the_backup(self):
+        self.backup_answers("hot")  # would answer, but must not be asked
+        client = FakeClient([ValueError("invalid JSON"), ValueError("invalid JSON")])
+        result, usage = triage.triage_one(client, "m", SUBMISSIONS[1], {})
+        self.assertEqual(result["category"], "needs_review")
+        self.assertEqual(usage["backup_calls"], 0)
+
+
 class Guards(unittest.TestCase):
     def test_injection_that_wins_is_held_for_a_person(self):
         client = FakeClient([answer("hot")])  # pretend the model fell for #7
