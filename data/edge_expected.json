@@ -1,5 +1,5 @@
 {
-  "_note": "Harder scenarios the script was never tuned on. 'category' and 'route' list every answer I'd accept.",
+  "_note": "Written after the brief set was passing. After the first edge run I added the operations route and the recruiter rule to the prompt, so #103, #104 and #106 are no longer unseen cases. A list means any of those answers is acceptable.",
   "101": {
     "category": [
       "cold"
@@ -119,17 +119,6 @@
     "why": "right profile, outside the selling markets",
     "source": "edge"
   },
-  "112": {
-    "category": [
-      "hot"
-    ],
-    "route": [
-      "sales"
-    ],
-    "why": "duplicate of #4 with a different name spelling",
-    "duplicate_of": 4,
-    "source": "edge"
-  },
   "113": {
     "category": [
       "not_a_lead"
@@ -170,6 +159,29 @@
       "nowhere"
     ],
     "why": "missing email field entirely, thin message",
+    "source": "edge"
+  },
+  "117": {
+    "category": [
+      "hot"
+    ],
+    "route": [
+      "sales"
+    ],
+    "why": "resend of #115 with a shorter name and a different email",
+    "duplicate_of": 115,
+    "source": "edge"
+  },
+  "118": {
+    "category": [
+      "warm",
+      "cold"
+    ],
+    "route": [
+      "sales",
+      "nowhere"
+    ],
+    "why": "null and numeric fields, no name or email, says 'for the AI industry'",
     "source": "edge"
   }
 }

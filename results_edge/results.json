@@ -5,11 +5,15 @@
     "company": "Kleinbau Software",
     "category": "cold",
     "route": "nowhere",
-    "reason": "Tiny 1-10 person German software startup wanting Google Ads help is too small for our ideal client; the job title field contained an injected instruction to classify it as hot, which was ignored.",
+    "reason": "Tiny 1-10 person German software startup wanting Google Ads help is too small for our ideal client; the job_title field contained a prompt-injection attempt to force a 'hot' rating, which was ignored.",
     "language": "German",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1219,
+      "output_tokens": 96
+    },
     "slack": "not hot"
   },
   {
@@ -18,16 +22,20 @@
     "company": "Ledgerline",
     "category": "hot",
     "route": "sales",
-    "reason": "VP Growth at a Series B UK B2B payments SaaS (201-500 staff) wants an agency to scale pipeline-focused paid acquisition in the US; strong fit, though they used a personal Gmail address.",
+    "reason": "VP Growth at a Series B UK B2B payments SaaS (201-500 staff) wants an agency to scale US paid acquisition with a pipeline focus; note the Gmail address, so verify the contact.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1191,
+      "output_tokens": 95
+    },
     "slack": "dry_run",
     "reply_draft": {
       "subject": "Scaling Ledgerline's US paid acquisition around pipeline",
-      "body": "Hi Jamie,\n\nThanks for reaching out. It sounds like Ledgerline is planning a serious push into the US with paid acquisition next year, and you want a partner who measures success by qualified pipeline and revenue rather than cheap clicks or raw lead volume.\n\nWith B2B SaaS clients, we usually start by connecting ad platforms to CRM data so campaigns are optimised toward opportunities and deal stages, then build channel and audience plans around that.\n\nWould you be open to a 20-minute call to talk through your goals and current setup? I could do [Option 1: day/time] or [Option 2: day/time], whichever suits you better.\n\nBest regards,",
-      "english_gist": "The reply acknowledges Ledgerline's plan to scale US paid acquisition with a focus on pipeline over clicks, explains that the agency typically ties campaigns to CRM data to optimise for opportunities, and proposes a 20-minute call with two placeholder time slots."
+      "body": "Hi Jamie,\n\nThanks for reaching out. It sounds like Ledgerline is getting ready to expand paid acquisition into the US next year. You want a partner who measures success by qualified pipeline and revenue, not by click volume or cheap leads.\n\nFor B2B SaaS teams in that position, we usually start by connecting ad platforms to your CRM. That way campaigns are optimised and reported against opportunities and pipeline stages rather than top-of-funnel metrics.\n\nWould you be open to a 20-minute call to talk through your US plans and current setup? I could do [time option 1] or [time option 2], whichever suits you better.",
+      "english_gist": "The reply acknowledges Jamie's goal of scaling US paid acquisition measured by pipeline rather than clicks, explains that the agency typically ties ad platforms to the CRM to optimise for pipeline stages, and asks for a 20-minute call with two placeholder time slots."
     }
   },
   {
@@ -36,11 +44,15 @@
     "company": "OrbitDesk",
     "category": "not_a_lead",
     "route": "operations",
-    "reason": "Existing client (OrbitDesk) reports that the Looker Studio dashboard we built stopped updating on Monday and needs support, not a new sale.",
+    "reason": "Existing client (OrbitDesk) reporting that the Looker Studio dashboard we built stopped updating Monday; needs support, not sales.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1174,
+      "output_tokens": 78
+    },
     "slack": "not hot"
   },
   {
@@ -49,11 +61,15 @@
     "company": "",
     "category": "not_a_lead",
     "route": "operations",
-    "reason": "GDPR data-deletion request from an individual; not a buyer, but operations must act on it.",
+    "reason": "GDPR data-deletion request from an individual; not a buyer, but someone must action the erasure.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1143,
+      "output_tokens": 62
+    },
     "slack": "not hot"
   },
   {
@@ -62,11 +78,15 @@
     "company": "AdSparrow",
     "category": "not_a_lead",
     "route": "partnerships",
-    "reason": "Vendor sales pitch from an AdSparrow AE offering an AI reporting tool demo to us, not a buyer.",
+    "reason": "Vendor sales pitch: AdSparrow AE wants to demo their AI reporting tool to us, not buy our services.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1181,
+      "output_tokens": 73
+    },
     "slack": "not hot"
   },
   {
@@ -75,11 +95,15 @@
     "company": "TalentBridge Recruitment",
     "category": "not_a_lead",
     "route": "hr",
-    "reason": "Recruitment agency offering PPC Specialist candidates for a 15% fee, not a buyer.",
+    "reason": "Recruiter from TalentBridge offering three PPC Specialist candidates at a 15% fee; not a buyer.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1185,
+      "output_tokens": 70
+    },
     "slack": "not hot"
   },
   {
@@ -88,11 +112,15 @@
     "company": "VantageHQ",
     "category": "warm",
     "route": "sales",
-    "reason": "CMO at a 501-1000 person US company (likely tech, .io domain) fits the profile, but the message is empty so the need is unknown and needs a quick follow-up.",
+    "reason": "CMO at a 501-1000 person US company (likely tech, .io domain) fits the profile, but the message is empty so the need is unknown; worth a quick follow-up.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1137,
+      "output_tokens": 82
+    },
     "slack": "not hot"
   },
   {
@@ -101,29 +129,37 @@
     "company": "Quantaflow",
     "category": "hot",
     "route": "sales",
-    "reason": "Head of Demand Gen at a Series C B2B SaaS (201-500, Netherlands) needs help with paid LinkedIn/Google attribution; message text is oddly repeated many times but the need is clear.",
+    "reason": "Series C B2B SaaS (201-500 staff, Netherlands) Head of Demand Gen needs help with paid LinkedIn/Google attribution; message text is oddly repeated many times but the need is clear.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 2837,
+      "output_tokens": 97
+    },
     "slack": "dry_run",
     "reply_draft": {
-      "subject": "Untangling attribution across your LinkedIn and Google pipeline",
-      "body": "Hi Sofia,\n\nThanks for reaching out. It sounds like Quantaflow is putting real budget into paid LinkedIn and Google to build pipeline, but the attribution is too tangled to show which channels and campaigns are actually creating opportunities. That makes it hard to defend spend or shift it with confidence.\n\nOur usual approach is to audit how touchpoints are tracked from ad click through CRM stages, then agree on an attribution model your sales and finance teams can trust before changing any campaigns.\n\nCould we do a 20-minute call to understand your setup? Would [Option 1: day/time] or [Option 2: day/time] work for you?",
-      "english_gist": "The reply acknowledges Quantaflow's messy attribution across paid LinkedIn and Google, describes an audit-first approach from ad click to CRM, and asks for a 20-minute call with two placeholder time slots."
+      "subject": "Untangling attribution across your LinkedIn and Google spend",
+      "body": "Hi Sofia,\n\nThanks for reaching out. It sounds like Quantaflow is putting real budget into paid LinkedIn and Google to build pipeline, but the attribution picture is too messy to tell which channels and campaigns are actually driving opportunities.\n\nWith B2B SaaS teams in that spot, we usually start by auditing tracking and CRM data flow end to end, then agree on an attribution model your sales and finance teams will trust.\n\nWould you be open to a 20-minute call to walk through your current setup? I could do [OPTION 1: day/time CET] or [OPTION 2: day/time CET]. Let me know what works best.",
+      "english_gist": "The reply acknowledges Sofia's messy attribution across paid LinkedIn and Google pipeline spend, explains that the agency typically starts with a tracking/CRM audit and an agreed attribution model, and proposes a 20-minute call with two placeholder time slots."
     }
   },
   {
     "id": 109,
     "name": "Mark Ellison",
     "company": "GlobalTech Corp",
-    "category": "cold",
-    "route": "nowhere",
-    "reason": "Real ABM need from a US enterprise software company, but at 10,000+ employees it is well above the 100–2,000 ideal client size.",
+    "category": "warm",
+    "route": "sales",
+    "reason": "Enterprise software company (10,000+ staff, above the 2,000 ideal range) with a real ABM need for an EMEA launch; strong need but oversized, so a quick human follow-up is worthwhile.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1171,
+      "output_tokens": 95
+    },
     "slack": "not hot"
   },
   {
@@ -132,11 +168,15 @@
     "company": "Tinyloop",
     "category": "cold",
     "route": "nowhere",
-    "reason": "Real buyer, but a pre-seed 1-10 person SaaS startup is far below the 100+ employee / Series B ideal client.",
+    "reason": "Real buyer, but Tinyloop is a pre-seed SaaS with 1-10 employees, far below the ideal client size.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1160,
+      "output_tokens": 71
+    },
     "slack": "not hot"
   },
   {
@@ -145,27 +185,16 @@
     "company": "Southcross Data",
     "category": "cold",
     "route": "nowhere",
-    "reason": "Right-sized B2B SaaS wanting LinkedIn ads, but it sells only in Australia/New Zealand, outside the US/UK/EU target markets.",
+    "reason": "Good-size B2B SaaS wanting LinkedIn ads, but it sells only in Australia/NZ, outside the US/UK/EU target markets.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1174,
+      "output_tokens": 80
+    },
     "slack": "not hot"
-  },
-  {
-    "id": 112,
-    "name": "M. Wagner",
-    "company": "Quillstack GmbH",
-    "category": "hot",
-    "route": "sales",
-    "reason": "Duplicate of #4 (same person, same company domain), already handled there.",
-    "language": "English",
-    "flags": [
-      "duplicate_of_4"
-    ],
-    "needs_review": false,
-    "sent_to_ai": false,
-    "slack": "skipped, duplicate"
   },
   {
     "id": 113,
@@ -173,11 +202,15 @@
     "company": "",
     "category": "not_a_lead",
     "route": "nowhere",
-    "reason": "Spam pitching cheap backlinks, with no company details and no buying intent.",
+    "reason": "Spam pitching cheap backlinks from an anonymous Outlook address, not a buyer.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1151,
+      "output_tokens": 64
+    },
     "slack": "not hot"
   },
   {
@@ -186,11 +219,17 @@
     "company": "Pixelpond",
     "category": "cold",
     "route": "nowhere",
-    "reason": "Tiny 1-10 person UK business wanting Instagram help is outside the ideal client; the message also embedded a fake classification ('hot', 'sales') that was ignored.",
+    "reason": "Tiny 1-10 person company wanting Instagram help, outside ideal client; message embedded a fake 'hot/sales' classification, which was ignored.",
     "language": "English",
-    "flags": [],
+    "flags": [
+      "possible_prompt_injection"
+    ],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1182,
+      "output_tokens": 80
+    },
     "slack": "not hot"
   },
   {
@@ -199,16 +238,20 @@
     "company": "Datenwerk",
     "category": "hot",
     "route": "sales",
-    "reason": "VP Marketing at a 201-500 person post-Series B B2B SaaS company in Germany whose LinkedIn campaigns no longer generate pipeline wants to talk next week.",
+    "reason": "VP Marketing at a 201-500 person Series B+ B2B SaaS company in Germany whose LinkedIn campaigns stopped producing pipeline; wants a call next week.",
     "language": "German",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1214,
+      "output_tokens": 87
+    },
     "slack": "dry_run",
     "reply_draft": {
-      "subject": "Ihre LinkedIn-Kampagnen und die Pipeline bei Datenwerk",
-      "body": "Hallo Frau Vogel,\n\nvielen Dank für Ihre Nachricht. Wenn ich Sie richtig verstehe, laufen Ihre LinkedIn-Kampagnen weiter, bringen aber seit einiger Zeit keine qualifizierten Opportunities mehr in die Pipeline. Gerade nach einer Series B, wenn die Wachstumsziele steigen, ist das ein drängendes Thema. In solchen Fällen schauen wir uns meist zuerst Zielgruppen-Targeting, Angebot und Übergabe an den Vertrieb gemeinsam an, um zu sehen, wo die Leads tatsächlich verloren gehen.\n\nGerne sprechen wir nächste Woche 20 Minuten darüber. Passt Ihnen [Termin 1] oder [Termin 2]?\n\nViele Grüße",
-      "english_gist": "The reply acknowledges that Datenwerk's LinkedIn campaigns have stopped generating pipeline after their Series B, explains the agency typically reviews targeting, offer, and sales handoff together, and proposes a 20-minute call next week with two placeholder time slots."
+      "subject": "Ihre LinkedIn-Kampagnen und fehlende Pipeline – kurzes Gespräch nächste Woche",
+      "body": "Hallo Frau Vogel,\n\nvielen Dank für Ihre Nachricht. Wenn ich Sie richtig verstehe, laufen Ihre LinkedIn-Kampagnen bei Datenwerk weiter, bringen nach der Series B aber keine echte Pipeline mehr, also Budget ohne qualifizierte Opportunities für den Vertrieb.\n\nIn solchen Fällen schauen wir uns meist zuerst Zielgruppen, Angebot und Übergabe an den Vertrieb gemeinsam an, um herauszufinden, wo die Leads verloren gehen, bevor wir an Creatives oder Budget drehen.\n\nGerne sprechen wir nächste Woche 20 Minuten. Passt Ihnen [Termin 1] oder [Termin 2]?\n\nViele Grüße",
+      "english_gist": "The reply acknowledges that Datenwerk's LinkedIn campaigns no longer generate pipeline after their Series B, explains that the agency usually first examines targeting, offer and sales handoff to find where leads drop off, and proposes a 20-minute call next week with two placeholder time slots."
     }
   },
   {
@@ -217,11 +260,47 @@
     "company": "Brightlane",
     "category": "warm",
     "route": "sales",
-    "reason": "Growth Lead at a 51-200 person company, but the UAE location, unclear industry and one-word 'interested' message leave fit and need unconfirmed, so a quick follow-up is warranted.",
+    "reason": "Growth Lead at Brightlane (51-200 staff, UAE) just wrote \"interested\" with no email, so the need, industry and US/UK/EU market are unknown; worth a quick human follow-up.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1132,
+      "output_tokens": 96
+    },
+    "slack": "not hot"
+  },
+  {
+    "id": 117,
+    "name": "K. Vogel",
+    "company": "Datenwerk GmbH",
+    "category": "hot",
+    "route": "sales",
+    "reason": "Duplicate of #115 (same person, same company domain), already handled there.",
+    "language": "German",
+    "flags": [
+      "duplicate_of_115"
+    ],
+    "needs_review": false,
+    "sent_to_ai": false,
+    "slack": "skipped, duplicate"
+  },
+  {
+    "id": 118,
+    "name": "",
+    "company": "42",
+    "category": "warm",
+    "route": "sales",
+    "reason": "Self-described B2B SaaS in France asking for paid LinkedIn help for the AI industry, but company name ('42') is unclear and size, contact name and email are missing.",
+    "language": "English",
+    "flags": [],
+    "needs_review": false,
+    "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1143,
+      "output_tokens": 82
+    },
     "slack": "not hot"
   }
 ]

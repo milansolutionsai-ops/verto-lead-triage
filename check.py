@@ -48,7 +48,7 @@ def main() -> int:
     if verto_total:
         print(f"\nVertoDigital's {verto_total} labels: {verto_hits}/{verto_total} agree")
     print(f"Categories: {category_hits}/{n}   Routes: {route_hits}/{n}")
-    return 0 if category_hits == n else 1
+    return 0 if category_hits == n and route_hits == n else 1
 
 
 if __name__ == "__main__":

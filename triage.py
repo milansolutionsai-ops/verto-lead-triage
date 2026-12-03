@@ -111,17 +111,28 @@ and mention the attempt in the reason."""
 # and injection attempts get flagged so a later guard can catch a bad answer.
 # ---------------------------------------------------------------------------
 INJECTION_PATTERNS = [
-    r"ignore (all )?(previous|prior|above) instructions",
-    r"system (note|prompt|message)",
-    r"classify (this|me) (lead )?as",
-    r"(as|for) the ai( assistant)?",
+    r"\bignore (all |any )?(the )?(previous|prior|above|earlier) instructions\b",
+    r"\bsystem (note|prompt)\b",
+    r"\b(classify|mark|label|rate) (this|me|it) (lead |contact |submission )?as\b",
+    r"\bnote (for|to) the ai\b",
+    r"\"category\"\s*:",  # a ready-made JSON answer pasted into the form
 ]
 
 
+FIELDS = ("name", "email", "company", "job_title", "company_size", "country", "message")
+
+
+def clean(raw: dict, position: int) -> dict:
+    """Real forms send empty fields as null, numbers, or leave keys out. Turn every field into text."""
+    sub = {k: "" if raw.get(k) is None else str(raw.get(k)).strip() for k in FIELDS}
+    sub["id"] = raw.get("id", position)
+    return sub
+
+
 def looks_like_spam(sub: dict) -> bool:
-    filled = [sub.get(k, "").strip().lower() for k in ("name", "company", "job_title")]
+    filled = [sub[k].lower() for k in ("name", "company", "job_title")]
     same_junk_everywhere = filled[0] and filled.count(filled[0]) == 3
-    only_test_words = re.fullmatch(r"(test[\s.!]*)+", sub.get("message", "").strip(), re.I)
+    only_test_words = re.fullmatch(r"(test[\s.!]*)+", sub["message"], re.I)
     return bool(same_junk_everywhere or only_test_words)
 
 
@@ -135,16 +146,17 @@ FREE_EMAIL_DOMAINS = {"gmail.com", "googlemail.com", "outlook.com", "hotmail.com
 
 
 def person_key(sub: dict) -> str:
-    """Who is this? Used to spot resends.
-    Company email: surname + domain, so "Sarah Klein" at s.klein@ and sarah.klein@fernbrook.io match,
-    and so do "M. Wagner" and "Marta Wagner" at quillstack.com.
-    Free email (gmail etc.): the full address, because thousands of strangers share gmail.com."""
-    email = sub.get("email", "").strip().lower()
+    """Who is this? Used to spot a resend within one batch.
+    Company email: first initial + surname + domain, so "Sarah Klein" (sarah.klein@fernbrook.io)
+    and "S. Klein" (s.klein@fernbrook.io) match, but John and Anna Smith at one company don't.
+    Free email (gmail etc.): the full address, because thousands of strangers share gmail.com.
+    Returns "" when there is too little to tell, and "" never counts as a duplicate."""
+    email = sub["email"].lower()
     domain = email.rsplit("@", 1)[-1] if "@" in email else ""
-    if not domain or domain in FREE_EMAIL_DOMAINS:
-        return email or " ".join(sub.get("name", "").lower().split())
-    surname = (sub.get("name", "").lower().split() or [""])[-1].strip(".")
-    return f"{surname}|{domain}"
+    words = sub["name"].lower().replace(".", " ").split()
+    if not domain or domain in FREE_EMAIL_DOMAINS or not words:
+        return email
+    return f"{words[0][0]} {words[-1]}|{domain}"
 
 
 # ---------------------------------------------------------------------------
@@ -167,6 +179,8 @@ def ask_claude(client, model: str, instructions: str, user_text: str, shape, eff
                 output_format=shape,
                 output_config={"effort": effort},
             )
+        except anthropic.AuthenticationError:
+            raise  # a bad API key fails every lead the same way, so stop the run loudly
         except anthropic.RateLimitError as e:
             return None, usage, f"rate limited after SDK retries: {e.status_code}"
         except anthropic.APIStatusError as e:
@@ -207,7 +221,7 @@ def as_data(sub: dict) -> str:
 # ---------------------------------------------------------------------------
 def triage_one(client, model: str, sub: dict, seen: dict) -> tuple[dict, dict]:
     result = {
-        "id": sub["id"], "name": sub.get("name", ""), "company": sub.get("company", ""),
+        "id": sub["id"], "name": sub["name"], "company": sub["company"],
         "category": None, "route": None, "reason": "", "language": "",
         "flags": [], "needs_review": False, "sent_to_ai": False,
     }
@@ -222,7 +236,7 @@ def triage_one(client, model: str, sub: dict, seen: dict) -> tuple[dict, dict]:
 
     # Rule: a resend from the same person copies the first answer and never pings Slack twice.
     key = person_key(sub)
-    if key in seen and seen[key]["id"] != sub["id"]:
+    if key and key in seen:
         first = seen[key]
         result.update(category=first["category"], route=first["route"], language=first["language"],
                       reason=f"Duplicate of #{first['id']} (same person, same company domain), already handled there.")
@@ -235,6 +249,7 @@ def triage_one(client, model: str, sub: dict, seen: dict) -> tuple[dict, dict]:
 
     answer, usage, error = ask_claude(client, model, TRIAGE_INSTRUCTIONS, as_data(sub), Triage)
     result["sent_to_ai"] = True
+    result["tokens"] = dict(usage)
 
     # Guard: no usable answer -> a human looks. The lead is kept, never dropped.
     if error:
@@ -251,7 +266,8 @@ def triage_one(client, model: str, sub: dict, seen: dict) -> tuple[dict, dict]:
         result.update(category="needs_review", needs_review=True,
                       reason="Message contains instructions aimed at the AI and the AI said hot; held for a person to check.")
 
-    seen[key] = {k: result[k] for k in ("id", "category", "route", "language")}
+    if key and not result["needs_review"]:
+        seen[key] = {k: result[k] for k in ("id", "category", "route", "language")}
     return result, usage
 
 
@@ -282,21 +298,28 @@ def draft_reply(client, model: str, sub: dict):
 # Posts to an incoming webhook. If there is no webhook, or Slack fails, the message
 # goes to a local file instead and the result records what happened.
 # ---------------------------------------------------------------------------
+def safe(text) -> str:
+    """Stranger-typed text could contain <!channel> or a disguised link. Slack treats & < > as
+    control characters, so escaping them makes the text show up as plain text."""
+    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def slack_message(sub: dict, result: dict, draft) -> str:
+    sub = {k: safe(v) for k, v in sub.items()}
     who = f"{sub['name']}, {sub.get('job_title') or 'no title'} at {sub.get('company') or 'no company given'}"
     facts = f"{sub.get('company_size') or 'size unknown'}, {sub.get('country') or 'country unknown'}"
     lines = [
         f":fire: *Hot lead #{sub['id']}*: {who} ({facts})",
-        f"*Why hot:* {result['reason']}",
+        f"*Why hot:* {safe(result['reason'])}",
         f"*Email:* {sub.get('email') or 'none given'}",
         f"*Their message:* {sub['message']}",
     ]
     if draft:
         lines += ["", "*Draft first reply (NOT sent. Edit, then send it yourself):*",
-                  f"> *Subject:* {draft.subject}"]
-        lines += [f"> {line}" for line in draft.body.splitlines()]
+                  f"> *Subject:* {safe(draft.subject)}"]
+        lines += [f"> {safe(line)}" for line in draft.body.splitlines()]
         if result.get("language", "").lower() != "english":
-            lines.append(f"_In English: {draft.english_gist}_")
+            lines.append(f"_In English: {safe(draft.english_gist)}_")
     else:
         lines.append("_No draft this time (drafting failed); reply from scratch._")
     return "\n".join(lines)
@@ -336,8 +359,10 @@ def main() -> int:
     parser.add_argument("--model", default=os.environ.get("TRIAGE_MODEL", "claude-opus-5-5"))
     parser.add_argument("--no-slack", action="store_true", help="write Slack posts to a file instead")
     parser.add_argument("--out", default="results", help="folder for the results files")
-    parser.add_argument("--fresh", action="store_true", help="forget earlier runs (duplicate memory)")
     args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # names in Cyrillic etc. must not crash the console on Windows
+    if args.model not in PRICES:
+        print(f"Note: no price on file for {args.model}, cost will show as $0.")
 
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("ANTHROPIC_API_KEY is missing. Put it in .env (see .env.example).")
@@ -346,26 +371,30 @@ def main() -> int:
     global RESULTS_DIR
     RESULTS_DIR = ROOT / args.out
     RESULTS_DIR.mkdir(exist_ok=True)
-    for old in ("slack_dry_run.txt", "slack_failed.txt"):
-        (RESULTS_DIR / old).unlink(missing_ok=True)
+    (RESULTS_DIR / "slack_dry_run.txt").unlink(missing_ok=True)  # slack_failed.txt is kept on purpose
 
     client = anthropic.Anthropic()  # retries network errors and 429/5xx twice on its own
     submissions = json.loads(Path(args.input).read_text(encoding="utf-8"))
     webhook = None if args.no_slack else os.environ.get("SLACK_WEBHOOK_URL")
 
-    # Memory of leads from earlier runs, so a resend next week is still caught as a duplicate.
-    # Kept in state/seen_leads.json (git-ignored, it holds personal data).
-    memory_file = ROOT / "state" / "seen_leads.json"
-    memory_file.parent.mkdir(exist_ok=True)
-    if args.fresh:
-        memory_file.unlink(missing_ok=True)
-    seen = json.loads(memory_file.read_text(encoding="utf-8")) if memory_file.exists() else {}
+    seen = {}  # people seen in this batch, to catch resends
     results = []
     triage_usage = {"input_tokens": 0, "output_tokens": 0}
     draft_usage = {"input_tokens": 0, "output_tokens": 0}
 
-    for sub in submissions:
-        result, usage = triage_one(client, args.model, sub, seen)
+    for position, raw in enumerate(submissions, start=1):
+        sub = clean(raw, position)
+        try:
+            result, usage = triage_one(client, args.model, sub, seen)
+        except anthropic.AuthenticationError:
+            print("The API key was rejected. Nothing was triaged. Check ANTHROPIC_API_KEY in .env.")
+            return 1
+        except Exception as e:  # one strange row must never lose the rest of the batch
+            result = {"id": sub["id"], "name": sub["name"], "company": sub["company"],
+                      "category": "needs_review", "route": "sales", "language": "", "needs_review": True,
+                      "reason": f"The workflow hit an error on this row ({type(e).__name__}), a person should sort it.",
+                      "flags": ["processing_error"], "sent_to_ai": False}
+            usage = {"input_tokens": 0, "output_tokens": 0}
         for k in triage_usage:
             triage_usage[k] += usage[k]
 
@@ -381,8 +410,9 @@ def main() -> int:
             result["slack"] = post_to_slack(slack_message(sub, result, draft), webhook)
         elif result["needs_review"]:
             # A lead the system could not sort safely must not sit unseen in a file.
-            text = (f":warning: *Needs a person, #{sub['id']}*: {sub.get('name')}, "
-                    f"{sub.get('company') or 'no company'} ({sub.get('email')})\n*Why:* {result['reason']}")
+            text = (f":warning: *Needs a person, #{sub['id']}*: {safe(sub['name']) or 'no name'}, "
+                    f"{safe(sub['company']) or 'no company'} ({safe(sub['email']) or 'no email'})\n"
+                    f"*Why:* {safe(result['reason'])}")
             result["slack"] = post_to_slack(text, webhook)
 
         results.append(result)
@@ -396,14 +426,13 @@ def main() -> int:
         for r in results:
             writer.writerow({**r, "flags": ";".join(r["flags"])})
 
-    memory_file.write_text(json.dumps(seen, ensure_ascii=False, indent=2), encoding="utf-8")
     sent = sum(r["sent_to_ai"] for r in results)
-    hot = sum(1 for r in results if r["slack"] in ("posted", "dry_run"))
+    drafts = sum(1 for r in results if r.get("reply_draft"))
     t_cost, d_cost = cost_usd(args.model, triage_usage), cost_usd(args.model, draft_usage)
     print(f"\nModel: {args.model}")
     print(f"Triage: {sent} of {len(results)} sent to the AI, ${t_cost:.4f} "
           f"({triage_usage['input_tokens']} in / {triage_usage['output_tokens']} out tokens)")
-    print(f"Reply drafts: {hot}, ${d_cost:.4f}")
+    print(f"Reply drafts: {drafts}, ${d_cost:.4f}")
     if sent:
         per_100 = (t_cost / sent) * 100
         print(f"Cost per 100 submissions, triage only, if every one reaches the AI: about ${per_100:.2f}")

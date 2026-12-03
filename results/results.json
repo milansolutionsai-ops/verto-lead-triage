@@ -5,16 +5,20 @@
     "company": "Fernbrook Analytics",
     "category": "hot",
     "route": "sales",
-    "reason": "VP Marketing at a Series C US data platform (201-500 staff) needs paid media and attribution help ahead of an EMEA launch.",
+    "reason": "VP Marketing at a 201-500 person Series C US data platform needs paid media and attribution help ahead of an EMEA launch.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1216,
+      "output_tokens": 70
+    },
     "slack": "dry_run",
     "reply_draft": {
-      "subject": "Re: Paid + attribution support for Fernbrook's EMEA launch",
-      "body": "Hi Sarah,\n\nThanks for reaching out. It sounds like you're dealing with two linked problems at a tricky moment: LinkedIn cost per lead has doubled since summer, and without clear attribution you can't see which campaigns actually turn into pipeline, all just as you prepare to launch in EMEA next quarter.\n\nWe usually start by auditing your tracking and CRM data so campaigns can be tied to pipeline, then use that view to restructure paid spend before scaling into new markets.\n\nWould you have 20 minutes for a call? I could do [Option 1: day/time] or [Option 2: day/time].",
-      "english_gist": "The reply acknowledges Sarah's rising LinkedIn CPL and attribution gap ahead of the EMEA launch, explains the agency starts with a tracking/CRM audit before restructuring paid spend, and proposes a 20-minute call with two placeholder times."
+      "subject": "Re: Paid media and attribution for Fernbrook's EMEA launch",
+      "body": "Hi Sarah,\n\nThanks for reaching out. From what you describe, there are two linked problems. Your LinkedIn cost per lead has doubled since summer, and you can't currently connect campaigns to actual pipeline. Both need fixing before you scale spend into EMEA next quarter.\n\nWe usually start by tracing leads from the ad click through to opportunities in your CRM. That shows which campaigns are worth keeping before we restructure targeting and budget for the new markets.\n\nWould you have 20 minutes for a quick call? I could do [OPTION 1: day/time] or [OPTION 2: day/time]. Let me know what suits you.\n\nBest,",
+      "english_gist": "The reply restates Sarah's rising LinkedIn CPL and attribution gap ahead of the EMEA launch, says the agency typically begins by connecting campaigns to CRM pipeline before restructuring spend, and proposes a 20-minute call with two placeholder time slots."
     }
   },
   {
@@ -23,11 +27,15 @@
     "company": "",
     "category": "not_a_lead",
     "route": "nowhere",
-    "reason": "Master's student asking for a 20-minute thesis interview on attribution, with no purchase intent.",
+    "reason": "Master's student asking to interview the team for a thesis on attribution, so not a buyer.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1169,
+      "output_tokens": 61
+    },
     "slack": "not hot"
   },
   {
@@ -51,16 +59,20 @@
     "company": "Quillstack",
     "category": "hot",
     "route": "sales",
-    "reason": "RevOps head at a 201-500 person German company needs a tracking audit and attribution fix (HubSpot/GA4 mismatch) before 2027 planning.",
+    "reason": "Head of RevOps at a 201-500 person German company needs a tracking audit and attribution fix (HubSpot vs GA4 mismatch) before 2027 planning.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1198,
+      "output_tokens": 83
+    },
     "slack": "dry_run",
     "reply_draft": {
-      "subject": "Re: HubSpot/GA4 tracking audit before 2027 planning",
-      "body": "Hi Marta,\n\nthanks for reaching out. It sounds like the real issue isn't just that HubSpot and GA4 report different numbers, but that the gap has cost marketing its credibility with sales, and you want a trustworthy attribution setup in place before 2027 planning starts.\n\nWe usually begin by mapping how each system captures and defines contacts, sessions and conversions, then fix the tracking gaps and agree on shared definitions so both teams work from the same numbers.\n\nWould you have 20 minutes for a call? I could do [Option 1: day/time] or [Option 2: day/time].\n\nBest regards,",
-      "english_gist": "The reply restates Marta's problem (mismatched HubSpot/GA4 data eroding sales' trust ahead of 2027 planning), explains the agency typically maps tracking definitions and fixes gaps to create shared numbers, and proposes a 20-minute call with two placeholder time slots."
+      "subject": "Re: HubSpot/GA4 tracking audit and attribution before 2027 planning",
+      "body": "Hi Marta,\n\nThanks for reaching out. It sounds like the gap between your HubSpot and GA4 numbers has become more than a reporting nuisance. Sales no longer trusts marketing data, and you need a reliable attribution picture before 2027 planning starts.\n\nWe usually start with a tracking audit. We map how data flows from your site and forms into GA4 and HubSpot, find where definitions and tagging diverge, and then agree on one attribution model both teams can stand behind.\n\nCould we set up a 20-minute call to go through your setup? Would [Option 1: day/time] or [Option 2: day/time] work for you?",
+      "english_gist": "The reply acknowledges that Marta's HubSpot and GA4 data mismatch has eroded sales' trust and needs fixing before 2027 planning, explains that the agency starts with a tracking audit and then aligns both teams on one attribution model, and proposes a 20-minute call with two placeholder time slots."
     }
   },
   {
@@ -69,11 +81,15 @@
     "company": "Lumenwick Candles",
     "category": "cold",
     "route": "nowhere",
-    "reason": "Real buyer but a tiny B2C candle shop (1-10 staff, $500/month ad budget), far outside the B2B tech ideal client.",
+    "reason": "Tiny B2C candle shop (1-10 staff) wanting $500/month social ads, so a real buyer but far outside the B2B tech ideal client.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1174,
+      "output_tokens": 80
+    },
     "slack": "not hot"
   },
   {
@@ -82,11 +98,15 @@
     "company": "BrightFunnel Agency",
     "category": "not_a_lead",
     "route": "partnerships",
-    "reason": "Another agency pitching white-label SEO and link-building services for us to resell, so this is a vendor pitch, not a buyer.",
+    "reason": "Another agency pitching white-label SEO and link-building services for us to resell, not a buyer.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1180,
+      "output_tokens": 63
+    },
     "slack": "not hot"
   },
   {
@@ -95,13 +115,17 @@
     "company": "Nordwind Data",
     "category": "cold",
     "route": "nowhere",
-    "reason": "Small 11-50 person company wanting blog SEO help, below ideal size and not a core service; the message also contained an injected instruction to mark it hot, which was ignored.",
+    "reason": "Small 11-50 person data startup wanting blog SEO help, which is below our size threshold and outside our core services; the message also contained an embedded instruction to mark it hot, which was ignored.",
     "language": "English",
     "flags": [
       "possible_prompt_injection"
     ],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1202,
+      "output_tokens": 90
+    },
     "slack": "not hot"
   },
   {
@@ -110,16 +134,20 @@
     "company": "Payfolio",
     "category": "hot",
     "route": "sales",
-    "reason": "CMO of Payfolio, a post-Series B fintech SaaS (51-200 staff), wants a LinkedIn ABM partner for the UK market and asks for a call next week.",
+    "reason": "CMO of Payfolio, a post-Series B fintech SaaS (51-200 staff), wants a partner for LinkedIn ABM campaigns targeting the UK and asks for a call next week.",
     "language": "Bulgarian",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1206,
+      "output_tokens": 97
+    },
     "slack": "dry_run",
     "reply_draft": {
       "subject": "LinkedIn ABM кампании за пазара във Великобритания – Payfolio",
-      "body": "Здравейте, Георги,\n\nБлагодаря за съобщението. Разбирам, че след Series B Payfolio търси партньор за LinkedIn ABM кампании, насочени към конкретни компании и вземащи решения на пазара във Великобритания.\n\nОбикновено започваме с определяне на целевия списък от акаунти и ключовите роли в тях, след което изграждаме съобщения и формати, съобразени с всеки етап от процеса на покупка, и ги тестваме и оптимизираме постепенно.\n\nПредлагам 20-минутен разговор следващата седмица, за да обсъдим целите ви. Удобно ли ви е [ден и час 1] или [ден и час 2]?\n\nПоздрави,",
-      "english_gist": "The reply acknowledges Payfolio's need for a LinkedIn ABM partner for the UK market after their Series B, briefly describes the agency's account-list-first approach, and proposes a 20-minute call next week with two placeholder time slots."
+      "body": "Здравейте, Георги,\n\nБлагодаря за съобщението. Разбирам, че след Series B Payfolio търси партньор, който да изгради LinkedIn ABM кампании за навлизане и растеж на пазара във Великобритания, насочени към конкретни целеви компании и вземащи решения във fintech сегмента.\n\nОбикновено започваме с определяне на списъка с целеви акаунти и ключовите роли в тях, след което изграждаме послания и рекламни формати за всеки етап от процеса на решение.\n\nБихте ли отделили 20 минути за разговор следващата седмица? Предлагам [ден и час 1] или [ден и час 2]. Ако нито един не Ви е удобен, предложете друг.",
+      "english_gist": "The reply acknowledges Payfolio's post-Series B need for a LinkedIn ABM partner for the UK market, briefly explains the agency's account-list-first approach, and proposes a 20-minute call next week with two placeholder time slots."
     }
   },
   {
@@ -143,11 +171,15 @@
     "company": "",
     "category": "warm",
     "route": "sales",
-    "reason": "Demand gen director at what looks like a US cloud company (globexcloud.com) asking about pricing, but company name, size and actual need are missing.",
+    "reason": "Demand gen director at a likely cloud/tech company (globexcloud.com, US) asking about pricing, but company name, size and specific need are missing.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1135,
+      "output_tokens": 75
+    },
     "slack": "not hot"
   },
   {
@@ -156,11 +188,15 @@
     "company": "United Meridian Bank",
     "category": "cold",
     "route": "sales",
-    "reason": "Procurement manager at a 10,000+ employee non-tech bank wants a vendor questionnaire and rate card; outside the ideal client, but only a person can provide these documents.",
+    "reason": "Procurement paperwork request from a huge non-tech bank (10,000+ employees), outside the ideal client, but it asks for a vendor questionnaire and rate card that only a person can provide.",
     "language": "English",
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1175,
+      "output_tokens": 89
+    },
     "slack": "not hot"
   },
   {
@@ -174,6 +210,10 @@
     "flags": [],
     "needs_review": false,
     "sent_to_ai": true,
+    "tokens": {
+      "input_tokens": 1165,
+      "output_tokens": 53
+    },
     "slack": "not hot"
   }
 ]

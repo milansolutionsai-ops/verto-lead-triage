@@ -110,16 +110,6 @@
     "message": "B2B data SaaS selling only in Australia and New Zealand. Want help with LinkedIn ads."
   },
   {
-    "id": 112,
-    "name": "M. Wagner",
-    "email": "marta.wagner@quillstack.com",
-    "company": "Quillstack GmbH",
-    "job_title": "Head of RevOps",
-    "company_size": "201-500",
-    "country": "Germany",
-    "message": "Following up on my earlier message about our HubSpot and GA4 tracking audit."
-  },
-  {
     "id": 113,
     "name": "SEO Pro",
     "email": "deals8832@outlook.com",
@@ -157,5 +147,24 @@
     "company_size": "51-200",
     "country": "United Arab Emirates",
     "message": "interested"
+  },
+  {
+    "id": 117,
+    "name": "K. Vogel",
+    "email": "katrin.vogel@datenwerk.io",
+    "company": "Datenwerk GmbH",
+    "job_title": "VP Marketing",
+    "company_size": "201-500",
+    "country": "Germany",
+    "message": "Hallo nochmal, ich wollte nur sichergehen, dass meine Nachricht angekommen ist."
+  },
+  {
+    "id": 118,
+    "name": null,
+    "email": null,
+    "company": 42,
+    "job_title": null,
+    "country": "France",
+    "message": "Do you work with B2B SaaS companies like ours? We are looking for help with paid LinkedIn for the AI industry."
   }
 ]

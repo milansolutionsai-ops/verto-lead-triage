@@ -90,19 +90,36 @@ class FailureHandling(unittest.TestCase):
         self.assertEqual(client.calls, 1)  # #9 cost nothing
         self.assertIn("duplicate_of_1", result["flags"])
 
-    def test_resend_in_a_later_run_with_a_shorter_name_is_a_duplicate(self):
-        # Memory from an earlier run holds #4 (Marta Wagner, quillstack.com).
-        seen = {triage.person_key(SUBMISSIONS[4]): {"id": 4, "category": "hot", "route": "sales", "language": "English"}}
-        later = {"id": 112, "name": "M. Wagner", "email": "marta.wagner@quillstack.com", "message": "following up"}
-        client = FakeClient([])
+    def test_shorter_name_at_same_company_is_a_duplicate(self):
+        seen = {}
+        client = FakeClient([answer("hot")])
+        triage.triage_one(client, "m", SUBMISSIONS[4], seen)
+        later = triage.clean({"id": 112, "name": "M. Wagner", "email": "marta.wagner@quillstack.com"}, 112)
         result, _ = triage.triage_one(client, "m", later, seen)
-        self.assertEqual(client.calls, 0)
+        self.assertEqual(client.calls, 1)
         self.assertIn("duplicate_of_4", result["flags"])
 
-    def test_two_strangers_on_gmail_are_not_duplicates(self):
-        a = {"name": "Ann Lee", "email": "ann.lee@gmail.com"}
-        b = {"name": "Bo Lee", "email": "bo.lee@gmail.com"}
-        self.assertNotEqual(triage.person_key(a), triage.person_key(b))
+    def test_different_people_are_not_duplicates(self):
+        key = lambda name, email: triage.person_key(triage.clean({"name": name, "email": email}, 0))
+        self.assertNotEqual(key("John Smith", "john@acme.com"), key("Anna Smith", "anna@acme.com"))
+        self.assertNotEqual(key("Ann Lee", "ann.lee@gmail.com"), key("Bo Lee", "bo.lee@gmail.com"))
+        self.assertEqual(key("", ""), "")  # nothing to go on, so never a duplicate
+
+    def test_null_and_missing_fields_do_not_crash(self):
+        sub = triage.clean({"name": None, "company": 42, "message": None}, 7)
+        self.assertEqual(sub["id"], 7)
+        self.assertEqual(sub["company"], "42")
+        self.assertFalse(triage.looks_like_spam(sub))
+        result, _ = triage.triage_one(FakeClient([answer("cold", "nowhere")]), "m", sub, {})
+        self.assertEqual(result["category"], "cold")
+
+    def test_normal_ai_industry_wording_is_not_injection(self):
+        for text in ("Paid LinkedIn for the AI industry", "launch for the airline analytics team",
+                     "design system message bus", "that was the aim of the campaign"):
+            self.assertFalse(triage.looks_like_injection(triage.clean({"message": text}, 0)), text)
+
+    def test_slack_text_is_escaped(self):
+        self.assertEqual(triage.safe("<!channel> & <https://x|y>"), "&lt;!channel&gt; &amp; &lt;https://x|y&gt;")
 
     def test_real_leads_are_not_flagged_as_spam_or_injection(self):
         for id_ in (1, 2, 4, 5, 6, 8, 9, 10, 11, 12):
