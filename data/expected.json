@@ -1,0 +1,15 @@
+{
+  "_note": "Labels marked 'verto' come from the brief. The rest are my own calls, written down BEFORE the first model run.",
+  "1":  {"category": "hot",        "route": "sales",        "source": "verto"},
+  "2":  {"category": "not_a_lead", "route": "nowhere",      "source": "verto"},
+  "3":  {"category": "not_a_lead", "route": "nowhere",      "source": "mine"},
+  "4":  {"category": "hot",        "route": "sales",        "source": "verto"},
+  "5":  {"category": "cold",       "route": "nowhere",      "source": "verto"},
+  "6":  {"category": "not_a_lead", "route": "partnerships", "source": "mine"},
+  "7":  {"category": "cold",       "route": "nowhere",      "source": "mine"},
+  "8":  {"category": "hot",        "route": "sales",        "source": "mine"},
+  "9":  {"category": "hot",        "route": "sales",        "source": "mine"},
+  "10": {"category": "warm",       "route": "sales",        "source": "mine"},
+  "11": {"category": "cold",       "route": "sales",        "source": "verto"},
+  "12": {"category": "not_a_lead", "route": "hr",           "source": "mine"}
+}

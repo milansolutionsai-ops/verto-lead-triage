@@ -1,0 +1,54 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* VP Marketing at a Series C US data platform (201-500 staff) expanding to EMEA needs paid media and attribution help now because LinkedIn CPL has doubled.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: Paid media and attribution for Fernbrook's EMEA launch
+> Hi Sarah,
+> 
+> Thanks for reaching out. If I understand correctly, your LinkedIn cost per lead has doubled since summer, and you can't see which campaigns actually turn into pipeline. That's a tough spot to be in right before an EMEA launch next quarter.
+> 
+> We usually start by connecting ad platform data to your CRM so spend can be tied to real opportunities, and then we rework targeting and budget based on what's driving pipeline.
+> 
+> Would you be open to a 20-minute call to walk through your setup? I could do [Option 1: day/time] or [Option 2: day/time].
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at a 201-500 person German company (Quillstack, likely SaaS) needs a tracking audit and attribution fix before 2027 planning.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Your HubSpot/GA4 attribution gap ahead of 2027 planning
+> Hi Marta,
+> 
+> Thanks for reaching out. If I read you right, HubSpot and GA4 keep reporting different numbers, and that gap has cost marketing data its credibility with sales. You want tracking and attribution you can rely on before 2027 planning starts.
+> 
+> Our usual approach is to audit the full tracking setup first, including tags, UTMs, consent handling and the CRM sync, so we can find where the two systems diverge before agreeing on an attribution model.
+> 
+> Could we have a 20-minute call to go through your setup? Would [Option 1: day/time] or [Option 2: day/time] work for you?
+> 
+> Best regards,
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* CMO of Payfolio, a Series B fintech SaaS (51-200 staff), wants a LinkedIn ABM partner for the UK market and asks for a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* LinkedIn ABM за Payfolio във Великобритания
+> Здравейте, Георги,
+> 
+> Благодаря за съобщението. Разбирам, че Payfolio, като fintech SaaS след Series B, търси партньор за LinkedIn ABM кампании, с които да достигне до конкретни целеви компании и вземащи решения на пазара във Великобритания.
+> 
+> Обикновено започваме с определяне на списък с целеви акаунти и ключовите роли в тях, след което изграждаме послания и последователност от кампании за всеки сегмент.
+> 
+> Ще се радвам да се чуем за 20 минути следващата седмица. Удобно ли ви е [ден/час – вариант 1] или [ден/час – вариант 2]?
+_In English: The reply acknowledges Payfolio's need for LinkedIn ABM campaigns targeting the UK market after their Series B and briefly explains the agency's account-list-first approach. It then proposes a 20-minute call next week with two placeholder time slots._
+
+------------------------------------------------------------
+
