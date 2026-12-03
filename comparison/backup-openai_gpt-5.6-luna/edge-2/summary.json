@@ -1,0 +1,28 @@
+{
+  "model": "claude-sonnet-5-5",
+  "backup_model": "openai/gpt-5.6-luna",
+  "simulated_outage": true,
+  "submissions": 17,
+  "sent_to_ai": 17,
+  "backup_calls": 17,
+  "triage_cost_usd": 0.00393,
+  "draft_cost_usd": 0.00108,
+  "drafts": 3,
+  "triage_cost_per_100_usd": 0.0231,
+  "cost_per_draft_usd": 0.00036,
+  "seconds": 44.4,
+  "triage_tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "backup_input_tokens": 11786,
+    "backup_output_tokens": 1310,
+    "backup_calls": 17
+  },
+  "draft_tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "backup_input_tokens": 1819,
+    "backup_output_tokens": 600,
+    "backup_calls": 3
+  }
+}

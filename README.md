@@ -10,8 +10,8 @@ The calls I made:
 
 - **Test past your 12 examples.** I asked for cases the brief didn't cover. That became a second set of 17, and it found a gap: no route for "not a lead, but someone has to act".
 - **An outside review before sending.** Three other models reviewed the whole repo: Fable, then Gemini and ChatGPT, which I ran myself in their own chats. Claude Code sorted their findings into real problems and wrong claims, and fixed the real ones. Most of the guards in the failure table came out of that.
-- **The model.** The first version ran on Opus. That felt like too much for sorting form submissions, so I had Haiku, Sonnet and Opus measured on the same cases and picked on the numbers (see What it costs).
-- **A backup provider**, so an Anthropic outage doesn't stop the triage.
+- **The model.** The first version ran on Opus. That felt like too much for sorting form submissions, so I had Haiku, Sonnet and Opus measured on the same cases and picked Sonnet (see What it costs for why).
+- **A backup model from another company** (OpenAI's GPT), so the triage keeps working when Anthropic is down.
 - **Slack for real**, in my own test workspace, not only as a file.
 
 ```
@@ -22,7 +22,7 @@ submissions.json
    2. Claude sorts it: category + route + one-sentence reason
    |
    3. guards: broken answer, injection that says "hot"  =  needs_review
-      Anthropic down?  =  a backup model from another company answers (Gemini via OpenRouter)
+      Anthropic down?  =  a backup model from another company answers (GPT, via OpenRouter)
    |
    4. every result saved to results/results.json and results/results.csv
    |
@@ -59,7 +59,7 @@ The expected answer for all 12 submissions was written down in `data/expected.js
 |---|---|---|---|
 | First run, Opus 5.5 | 5/5 | 12/12 | 10/12 |
 | After tightening the routing rule, two runs | 5/5 | 12/12 | 12/12 |
-| Final prompt, Haiku 5.5 (the default), 3 runs | 5/5 every run | 12/12 every run | 12/12 every run |
+| Final prompt, Haiku, Sonnet (the default) and Opus, 3 runs each | 5/5 every run | 12/12 every run | 12/12 every run |
 
 The two route misses on the first run were #5 and #7. Both were cold and the model sent them to sales. That was my instruction being vague about where cold leads go, so I made the rule explicit: cold goes nowhere, unless it asks for something only a person can answer, like #11's rate card.
 
@@ -74,7 +74,7 @@ The failure handling has its own tests in `tests/test_failures.py`. They swap Cl
 .venv\Scripts\python check.py --expected data/edge_expected.json --results results_edge/results.json
 ```
 
-The first run on it showed two real gaps. The existing client and the GDPR request both went "nowhere", because the brief's four routes have no place for "not a lead, but someone must act on it". So I added a fifth route, `operations`. A recruiter offering candidates went to partnerships, so the prompt now sends recruiters to HR. After those changes Sonnet and Opus score 17/17. Haiku gets every category right but sends the backlink spam (#113) to partnerships instead of nowhere, in all 3 runs. I tried one prompt change for it and it didn't help, so I left it: the cost is one spam message in the partnerships inbox. To be fair about the edge set: #103, #104 and #106 are no longer unseen, and several cases accept more than one answer because they're judgement calls.
+The first run on it showed two real gaps. The existing client and the GDPR request both went "nowhere", because the brief's four routes have no place for "not a lead, but someone must act on it". So I added a fifth route, `operations`. A recruiter offering candidates went to partnerships, so the prompt now sends recruiters to HR. After those changes Sonnet (the default) and Opus score 17/17 in every run. Haiku gets every category right but sends the backlink spam (#113) to partnerships instead of nowhere, in all 3 runs. One prompt change didn't fix that. To be fair about the edge set: #103, #104 and #106 are no longer unseen, and several cases accept more than one answer because they're judgement calls.
 
 Twelve, or 29, examples prove the plumbing and the obvious cases. They don't prove accuracy on real traffic. For that I'd want a few hundred real past submissions with what happened to them (see the last section).
 
@@ -82,12 +82,12 @@ Twelve, or 29, examples prove the plumbing and the obvious cases. They don't pro
 
 | Situation | What the workflow does |
 |---|---|
-| Anthropic down, rate limited or a server error | The SDK retries twice on its own. If it still fails, the same question goes to a backup model from a different company (Gemini Flash through OpenRouter), with the same instructions and the same answer check. The row is flagged `answered_by_backup`. If the backup fails too, or isn't set up, the lead becomes `needs_review`, gets saved, and is posted to Slack as "needs a person". It is never dropped. |
+| Anthropic down, rate limited or a server error | The SDK retries twice on its own. If it still fails, the same question goes to a backup model from a different company (OpenAI's GPT-5.6 Luna, through OpenRouter), with the same instructions and the same answer check. The row is flagged `answered_by_backup`. If the backup fails too, or isn't set up, the lead becomes `needs_review`, gets saved, and is posted to Slack as "needs a person". It is never dropped. |
 | Model returns broken output | The answer has to match a fixed shape (category, route, reason, language) with only the allowed values. If it doesn't, it retries once, then `needs_review`. |
 | Answer cut off, or model refuses | Same as above. |
 | Prompt injection (#7) | The text is passed to the model as data inside tags, the instructions say a stranger wrote it, and a stranger can't close those tags early. A keyword check flags it before the AI call. If a flagged message still comes back "hot", it's held for a person and never pinged as hot. |
 | Same person submits twice (#9) | Same email address, or the same full name at the same company domain, means the same person. If sales was already pinged about them as hot in this batch, the resend skips the AI call and Slack. A resend after a warm or cold answer is read again, because the second message may be the one with the detail. The match is strict on purpose: a missed duplicate costs one extra ping, a wrong match would hide a real lead. |
-| Not a lead, but someone has to act (existing client, GDPR request) | Routed to `operations` and posted to Slack, so it doesn't sit unseen in a file. |
+| Not a lead, but someone has to act (someone who says they're already a client, a GDPR request) | Routed to `operations` and posted to Slack, so it doesn't sit unseen in a file. |
 | Model picks "hot" but routes it nowhere | Every hot or warm lead goes to sales whatever the model picked, and the row is flagged so the slip is visible. |
 | Empty, null or missing fields | Every field is turned into text before anything else runs. If one row still hits an error, that row becomes `needs_review` and the rest of the batch carries on. |
 | API key wrong, no credit left, or wrong model name | The run stops on the first lead with a clear message, instead of marking all of them `needs_review`. Rows already done are saved. |
@@ -98,13 +98,14 @@ Twelve, or 29, examples prove the plumbing and the obvious cases. They don't pro
 ## What it could get wrong
 
 - Company size and country are whatever the person typed. A small company can type 201-500 and look hot.
+- It can't tell if someone really is a client. It only reads the message, so "existing client" means the person says so. In real use a CRM lookup by email would decide that.
 - #10 ("pricing?") is warm because the model guessed from the domain globexcloud.com that it's a tech company. That's a guess, and the reason says so. A person should check it.
 - Duplicates are only caught inside one batch. A resend next week would be a new lead. In real use that check belongs in the CRM, which already knows every contact.
 - The duplicate rule is strict, so "Katrin Vogel" at k.vogel@ and "K. Vogel" at katrin.vogel@ are treated as two people (edge case #117). Sales gets a second ping for the same person. I chose that over merging two real colleagues.
 - Someone who sends the same injection ten times gets ten AI calls and ten "needs a person" pings. Fine at contact-form volume. At scale it wants a rate limit per email.
 - The injection keyword check only catches obvious English phrasing and a pasted JSON answer. The German one in the edge set got past the keywords, and the model still ignored it. So the model is the main guard and the keywords are a backup.
 - The reply drafts can sound confident about things the agency doesn't do. They're drafts for that reason: nothing gets sent without a person reading it.
-- It sends form data (names, emails, messages) to Anthropic's API, and during an outage to OpenRouter and Google. For real use that needs to be covered in the privacy policy and the data processing agreements, or the backup stays off.
+- It sends form data (names, emails, messages) to Anthropic's API, and during an outage to OpenRouter and OpenAI. For real use that needs to be covered in the privacy policy and the data processing agreements, or the backup stays off.
 
 ## What it costs
 
@@ -112,16 +113,23 @@ Measured from real token counts, not estimated. `compare_models.py` ran each mod
 
 | Model | Your 12, all runs | My 17: categories / routes | Triage per 100 submissions | Per reply draft | Seconds per lead |
 |---|---|---|---|---|---|
-| **Claude Haiku 5.5 (default)** | 12/12 | 17/17 / 16/17 | **$0.02** | $0.0003 | 1.8 |
-| Claude Sonnet 5.5 | 12/12 | 17/17 / 17/17 | $0.34 | $0.005 | 2.6 |
+| Claude Haiku 5.5 | 12/12 | 17/17 / 16/17 | $0.02 | $0.0003 | 1.8 |
+| **Claude Sonnet 5.5 (default)** | 12/12 | 17/17 / 17/17 | **$0.34** | $0.005 | 2.6 |
 | Claude Opus 5.5 | 12/12 | 17/17 / 17/17 | $0.66 | $0.012 | 2.8 |
-| Backup: Haiku 5.5 through OpenRouter, not on Anthropic's servers | 12/12 categories, routes 12/12, 12/12, 11/12 | 17/17 / 17, 16, 17 | $0.02 | $0.0004 | 2.6 |
 
-I picked Haiku. It agreed with your 5 labels and every category in every run, it's the fastest, and it costs about 40 times less than Opus. Its one miss is the spam routing above. Sonnet and Opus get that one right, but paying 20 to 40 times more to keep one spam message out of the partnerships inbox doesn't make sense.
+I picked Sonnet. All three agreed with your 5 labels and got every category right in every run, so on these examples accuracy doesn't separate them. Cost barely separates them either: Sonnet costs about 30 cents more than Haiku per 100 submissions, and 100 is a lot of messages for a contact form. One hot lead sorted as cold costs far more than that. So I'd rather pay for the stronger model on the judgement calls a few examples can't show, like a thin message from the right company. Sonnet also routed the backlink spam right, which Haiku missed every time. Opus costs twice as much as Sonnet and scored the same, so it adds nothing here.
 
-At contact-form volume all three are cheap: even 1,000 submissions a month is about $0.20 on Haiku and $6.60 on Opus. So the reason for Haiku isn't the bill, it's that the extra model bought nothing measurable here. If the real labelled set (see the last section) shows Haiku missing hot leads that Sonnet catches, I'd switch. It's one line in `.env`.
+If volume ever made the bill matter, Haiku is one line in `.env` and scored the same on your 12. Spam and duplicates skip the AI, so the actual bill is a bit lower than these numbers.
 
-Spam and duplicates skip the AI, so the actual bill is a bit lower than these numbers.
+**The backup**, measured the same way with `--simulate-outage` (every answer comes from the backup):
+
+| Backup model | Your 12, 3 runs | My 17, 3 runs | Triage per 100 | Per reply draft | Seconds per lead |
+|---|---|---|---|---|---|
+| **OpenAI GPT-5.6 Luna (default backup)** | 12/12 every run | 17/17 every run | **$0.02** | $0.0004 | 2.3 |
+| Google Gemini 3.8 Flash | 12/12 every run | 17/17 every run | $0.21 | $0.007 | 7.3 |
+| Claude Haiku 5.5 on Amazon's or Google's servers | categories 12/12, routes 11/12 once | categories 17/17, routes 16/17 once | $0.02 | $0.0004 | 2.6 |
+
+GPT-5.6 Luna is the default backup: as accurate as Gemini here, ten times cheaper and three times faster. The third row is a different idea: Amazon and Google also run Claude on their own servers, so an outage of Anthropic's own API doesn't take those copies down. It protects against less than a different company does, so it's an option (`BACKUP_MODEL=anthropic/claude-haiku-5.5`), not the default.
 
 ## The next step I built: a first-reply draft for every hot lead
 
@@ -130,14 +138,14 @@ When a lead is hot, Claude writes a short first reply in the lead's own language
 Why this over the alternatives:
 
 - **The slow part after the alert is the first reply.** The alert tells sales a lead exists. Writing a good first reply takes time, more so when the lead writes in a language nobody on the team speaks. The draft turns that into reading and editing.
-- **Creating the CRM record** matters, but most forms already push into the CRM, so I'd be rebuilding something that probably exists.
-- **Enrichment** (filling company size and funding from a data provider) would make the triage more accurate, but it adds a paid tool and its own data quality problems. It's the step I'd do second.
-- **Sending the reply automatically** saves a few more minutes, but one wrong email to a real prospect costs more than the minutes it saves. A person stays the last step.
+- **The CRM handoff is what I'd build next**, and in production it's the bigger piece: create the contact, open a deal in the right pipeline stage, assign an owner with a follow-up task, and send the lead an instant "we got your message, someone will get back to you shortly". I didn't build it here because it depends on your CRM, your pipeline stages and who owns which leads. Built against a made-up CRM it would show the wiring, not whether it fits how your sales team works. The draft still earns its place on top of it: the instant message buys time, the draft is the actual answer.
+- **Enrichment** (filling company size and funding from a data provider) would make the triage more accurate, but it adds a paid tool and its own data quality problems.
+- **Sending the drafted reply automatically** saves a few more minutes, but one wrong email to a real prospect costs more than the minutes it saves. The instant "we got it" message is different: it's the same safe text every time. The real reply always goes through a person.
 
 ## What I'd want to know before running it on real leads
 
 - How fast sales replies to form leads today, and who owns them. That tells us if the draft saves real time or just adds noise.
-- A few hundred past submissions with what happened to them (became a client, ignored, spam). That set is the test that counts, and it would tell us if Haiku is enough.
+- A few hundred past submissions with what happened to them (became a client, ignored, spam). That set is the test that counts, and it would show whether Haiku would be enough.
 - Where the form already sends data: which CRM, which Slack channel, who gets pinged.
 - How many submissions a month and how many are real leads, to size the cost and the alert volume.
 - The agency's tone in first replies, ideally three or four emails sales was happy with, so the drafts sound like the team.

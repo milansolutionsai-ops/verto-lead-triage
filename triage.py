@@ -10,7 +10,7 @@ What happens to each submission, in order:
     [2] Claude sorts it: hot / warm / cold / not_a_lead + route + one-sentence reason
          |
     [3] safety guards: broken answer, injection that says "hot"  ->  needs_review
-        Anthropic down? -> backup through OpenRouter (same model, other servers), else needs_review
+        Anthropic down? -> backup model from another company (GPT via OpenRouter), else needs_review
          |
     [4] save every result to results/results.json and results/results.csv
          |
@@ -63,11 +63,12 @@ PRICES = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
-    "anthropic/claude-haiku-5.5": (0.10, 0.50),  # the backup: same model, through OpenRouter
-    "google/gemini-3.8-flash": (0.825, 4.125),   # optional backup from a different company
+    "openai/gpt-5.6-luna": (0.20, 1.20),          # the backup, a different company, through OpenRouter
+    "google/gemini-3.8-flash": (0.825, 4.125),   # tested as a backup too
+    "anthropic/claude-haiku-5.5": (0.10, 0.50),   # Claude served from Amazon or Google instead of Anthropic
 }
-DEFAULT_MODEL = "claude-haiku-5-5"
-DEFAULT_BACKUP_MODEL = "anthropic/claude-haiku-5.5"
+DEFAULT_MODEL = "claude-sonnet-5-5"
+DEFAULT_BACKUP_MODEL = "openai/gpt-5.6-luna"
 
 
 def new_usage() -> dict:
@@ -241,10 +242,10 @@ def ask_anthropic(client, model: str, instructions: str, user_text: str, shape, 
 # ---------------------------------------------------------------------------
 # BLOCK 3b: a backup provider, for when Anthropic itself is down
 # If Claude can't be reached (network, outage, overloaded, rate limited) and OPENROUTER_API_KEY
-# is set, the same question goes through OpenRouter. By default it asks the same Haiku model but
-# tells OpenRouter not to use Anthropic's own servers, so it runs on Amazon Bedrock or Google
-# Vertex instead. Same model means the accuracy measured here still holds. BACKUP_MODEL can point
-# at another company's model instead (e.g. google/gemini-3.8-flash) for a full provider outage.
+# is set, the same question goes through OpenRouter to a model from a different company
+# (OpenAI's GPT-5.6 Luna by default), so it keeps working even if Anthropic is down everywhere.
+# BACKUP_MODEL can also name a Claude model (e.g. anthropic/claude-haiku-5.5): OpenRouter is then
+# told to skip Anthropic's own servers and use Amazon's or Google's copy of Claude instead.
 # Same instructions, same answer shape, checked the same way. The row is flagged so anyone can
 # see which leads the backup sorted. Without the key, an outage means needs_review.
 # ---------------------------------------------------------------------------

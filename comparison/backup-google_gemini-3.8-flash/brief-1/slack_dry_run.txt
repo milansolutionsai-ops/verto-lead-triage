@@ -1,0 +1,41 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* Ideal B2B SaaS client (Series C, 201-500 employees) with a VP of Marketing looking for paid media and attribution help.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Fernbrook Analytics - Paid acquisition and attribution for EMEA launch
+> Hi Sarah, expanding Fernbrook into EMEA while facing surging LinkedIn acquisition costs and blind spots in your pipeline attribution is a tough challenge to tackle. When partnering with B2B data platforms, we typically connect paid media tracking directly to downstream CRM pipeline stages to isolate what truly converts before rolling out into new territories. Would you be open to a 20-minute call to discuss your upcoming launch and attribution setup? I can do [Day, Time 1] or [Day, Time 2] if either suits you.
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Head of RevOps at a mid-market German company (201-500 employees) needs an audit and fix for HubSpot/GA4 tracking and attribution.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Reconciling HubSpot and GA4 tracking for Quillstack
+> Hi Marta, thanks for reaching out. It is always challenging when data discrepancies between HubSpot and GA4 erode sales' trust in marketing performance, especially with key strategic planning ahead. We typically approach this by conducting a systematic audit of tracking implementations, event triggers, and lifecycle stage mapping across both systems to isolate where attribution breaks down and align your metrics. Could we set up a brief 20-minute introductory call to discuss your current setup? Would [Day, Time 1] or [Day, Time 2] work best for you?
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* Post-Series B fintech SaaS CMO looking for a partner to run LinkedIn ABM campaigns in the UK.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* LinkedIn ABM кампании за Payfolio във Великобритания
+> Здравейте, Георги,
+> 
+> Благодаря за съобщението. Разбирам, че след успешния Series B рунд фокусът на Payfolio е насочен към целенасочена експанзия във Великобритания чрез LinkedIn ABM кампании за привличане на ключови клиенти.
+> 
+> При подобни проекти обикновено залагаме на прецизно структуриране на целевите акаунти и адаптирани послания за отделните роли в комисиите по вземане на решения.
+> 
+> Бих се радвал да обсъдим плановете ви в кратък 20-минутен разговор. Удобно ли е да се чуем следващата седмица на [Ден, Час 1] или [Ден, Час 2]?
+
+_In English (not part of the reply): The salesperson acknowledges Payfolio's UK expansion plans via LinkedIn ABM, explains the agency's account-segmentation approach, and requests a 20-minute call offering two time placeholders._
+
+------------------------------------------------------------
+

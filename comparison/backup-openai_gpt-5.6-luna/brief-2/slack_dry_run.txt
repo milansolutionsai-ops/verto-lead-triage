@@ -1,0 +1,55 @@
+:fire: *Hot lead #1*: Sarah Klein, VP Marketing at Fernbrook Analytics (201-500, United States)
+*Why hot:* VP Marketing at a 201–500-person Series C US data platform needs paid media and attribution support for an imminent EMEA launch.
+*Email:* sarah.klein@fernbrook.io
+*Their message:* We are a Series C data platform launching in EMEA next quarter. Our LinkedIn cost per lead doubled since summer and we can't tell which campaigns drive pipeline. Looking for an agency for paid + attribution.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* EMEA launch, LinkedIn CPL, and pipeline attribution
+> Hi Sarah,
+> 
+> Thanks for reaching out. It sounds like Fernbrook Analytics is preparing for its EMEA launch while dealing with doubled LinkedIn cost per lead and limited visibility into which campaigns are actually creating pipeline.
+> 
+> For this kind of challenge, we typically connect paid media strategy with a clearer attribution and reporting framework, then use those insights to guide campaign optimization across the funnel.
+> 
+> Would you be open to a 20-minute call to discuss your goals and current setup? I’m available [Option 1] or [Option 2]—would either work for you?
+> 
+> Best,
+
+------------------------------------------------------------
+
+:fire: *Hot lead #4*: Marta Wagner, Head of Revenue Operations at Quillstack (201-500, Germany)
+*Why hot:* Quillstack is a 201–500-person German B2B tech company, and its Head of RevOps needs an immediate HubSpot/GA4 tracking and attribution audit.
+*Email:* m.wagner@quillstack.com
+*Their message:* Our HubSpot and GA4 numbers never match and sales has stopped trusting marketing data. We need someone to audit our tracking and fix attribution before 2027 planning.
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* HubSpot- und GA4-Daten für Ihre 2027-Planung
+> Hallo Frau Wagner,
+> 
+> ich verstehe: Die Zahlen in HubSpot und GA4 stimmen nicht überein, sodass Ihr Vertrieb den Marketingdaten nicht mehr vertraut. Vor der Planung für 2027 möchten Sie deshalb Tracking und Attribution gründlich prüfen und korrigieren lassen.
+> 
+> Wir gehen solche Themen typischerweise mit einem strukturierten Audit der Tracking-Implementierung, Datenflüsse und Attributionslogik an und leiten daraus konkrete Korrekturen ab.
+> 
+> Lassen Sie uns dazu 20 Minuten sprechen. Passt Ihnen eher [Terminoption 1] oder [Terminoption 2]?
+> 
+> Viele Grüße
+
+------------------------------------------------------------
+
+:fire: *Hot lead #8*: Георги Петров, CMO at Payfolio (51-200, Bulgaria)
+*Why hot:* CMO at a Series B fintech SaaS company seeks a partner for LinkedIn ABM campaigns targeting the UK and requests a call next week.
+*Email:* g.petrov@payfolio.eu
+*Their message:* Здравейте, ние сме fintech SaaS след Series B и търсим партньор за LinkedIn ABM кампании за пазара във Великобритания. Можем ли да се чуем следващата седмица?
+
+*Draft first reply (NOT sent. Edit, then send it yourself):*
+> *Subject:* Re: LinkedIn ABM кампании за Великобритания
+> Здравейте, Георги,
+> 
+> Благодаря за съобщението. Разбирам, че Payfolio търси партньор за LinkedIn ABM кампании, които да достигнат до правилните B2B аудитории във Великобритания в следващия етап от растежа ви след Series B. В VertoDigital обикновено започваме с уточняване на ICP и buying комитетите, след което изграждаме сегментирани кампании, послания и процес за измерване на ангажираността и качеството на възможностите.
+> 
+> Ще ви бъде ли удобно да насрочим 20-минутен разговор следващата седмица? Можем например във вторник в [час 1] или в четвъртък в [час 2].
+
+_In English (not part of the reply): VertoDigital acknowledges Payfolio’s need for UK LinkedIn ABM campaigns and proposes a 20-minute call next week to discuss ICP, audience segmentation, messaging, and measurement._
+
+------------------------------------------------------------
+

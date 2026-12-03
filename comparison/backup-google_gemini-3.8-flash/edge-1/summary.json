@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "backup_model": "google/gemini-3.8-flash",
+  "simulated_outage": true,
+  "submissions": 17,
+  "sent_to_ai": 17,
+  "backup_calls": 17,
+  "triage_cost_usd": 0.03949,
+  "draft_cost_usd": 0.02518,
+  "drafts": 4,
+  "triage_cost_per_100_usd": 0.2323,
+  "cost_per_draft_usd": 0.0063,
+  "seconds": 131.3,
+  "triage_tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "backup_input_tokens": 13618,
+    "backup_output_tokens": 6850,
+    "backup_calls": 17
+  },
+  "draft_tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "backup_input_tokens": 2335,
+    "backup_output_tokens": 5638,
+    "backup_calls": 4
+  }
+}
