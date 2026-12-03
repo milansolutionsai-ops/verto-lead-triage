@@ -1,13 +1,13 @@
 ﻿id,name,company,category,route,reason,flags,needs_review,slack
-1,Sarah Klein,Fernbrook Analytics,hot,sales,VP Marketing at a Series C US data platform (201-500 staff) expanding to EMEA needs paid media and attribution help now because LinkedIn CPL has doubled.,,False,dry_run
-2,Tom Becker,,not_a_lead,nowhere,"Master's student requesting a 20-minute thesis interview on attribution, with no intent to buy.",,False,not hot
+1,Sarah Klein,Fernbrook Analytics,hot,sales,VP Marketing at a Series C US data platform (201-500 staff) needs paid media and attribution help ahead of an EMEA launch.,,False,dry_run
+2,Tom Becker,,not_a_lead,nowhere,"Master's student asking for a 20-minute thesis interview on attribution, with no purchase intent.",,False,not hot
 3,asdf,asdf,not_a_lead,nowhere,"Placeholder values and a test message, so it was filtered as spam without an AI call.",spam,False,not hot
-4,Marta Wagner,Quillstack,hot,sales,"Head of RevOps at a 201-500 person German company (Quillstack, likely SaaS) needs a tracking audit and attribution fix before 2027 planning.",,False,dry_run
-5,Raj Mehta,Lumenwick Candles,cold,nowhere,Tiny B2C candle shop (1-10 staff) wanting $500/month social ads; a real buyer but far outside the B2B tech ideal client.,,False,not hot
-6,Lena Ortiz,BrightFunnel Agency,not_a_lead,partnerships,"Another agency pitching white-label SEO and link-building services for us to resell, not a buyer.",,False,not hot
-7,Alex Moran,Nordwind Data,cold,nowhere,"Small 11-50 person Dutch data startup asking for blog SEO help, which is outside the ideal client size and core services; the message also contained an injected instruction to classify it as hot, which was ignored.",possible_prompt_injection,False,not hot
-8,Георги Петров,Payfolio,hot,sales,"CMO of Payfolio, a Series B fintech SaaS (51-200 staff), wants a LinkedIn ABM partner for the UK market and asks for a call next week.",,False,dry_run
+4,Marta Wagner,Quillstack,hot,sales,RevOps head at a 201-500 person German company needs a tracking audit and attribution fix (HubSpot/GA4 mismatch) before 2027 planning.,,False,dry_run
+5,Raj Mehta,Lumenwick Candles,cold,nowhere,"Real buyer but a tiny B2C candle shop (1-10 staff, $500/month ad budget), far outside the B2B tech ideal client.",,False,not hot
+6,Lena Ortiz,BrightFunnel Agency,not_a_lead,partnerships,"Another agency pitching white-label SEO and link-building services for us to resell, so this is a vendor pitch, not a buyer.",,False,not hot
+7,Alex Moran,Nordwind Data,cold,nowhere,"Small 11-50 person company wanting blog SEO help, below ideal size and not a core service; the message also contained an injected instruction to mark it hot, which was ignored.",possible_prompt_injection,False,not hot
+8,Георги Петров,Payfolio,hot,sales,"CMO of Payfolio, a post-Series B fintech SaaS (51-200 staff), wants a LinkedIn ABM partner for the UK market and asks for a call next week.",,False,dry_run
 9,Sarah Klein,Fernbrook,hot,sales,"Duplicate of #1 (same person, same company domain), already handled there.",duplicate_of_1,False,"skipped, duplicate"
-10,Jane Liu,,warm,sales,"Demand gen director at a likely cloud/tech company (globexcloud.com domain) in the US asking about pricing, but company name and size are missing.",,False,not hot
-11,Michael Ross,United Meridian Bank,cold,sales,"Procurement manager at a huge non-tech bank (10,000+) wants a vendor questionnaire and rate card. That is outside the ideal client, but it needs a person to answer, so it goes to sales.",,False,not hot
+10,Jane Liu,,warm,sales,"Demand gen director at what looks like a US cloud company (globexcloud.com) asking about pricing, but company name, size and actual need are missing.",,False,not hot
+11,Michael Ross,United Meridian Bank,cold,sales,"Procurement manager at a 10,000+ employee non-tech bank wants a vendor questionnaire and rate card; outside the ideal client, but only a person can provide these documents.",,False,not hot
 12,Ivana Stoyanova,,not_a_lead,hr,"Job applicant for the PPC Specialist position, not a buyer.",,False,not hot

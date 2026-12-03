@@ -90,6 +90,20 @@ class FailureHandling(unittest.TestCase):
         self.assertEqual(client.calls, 1)  # #9 cost nothing
         self.assertIn("duplicate_of_1", result["flags"])
 
+    def test_resend_in_a_later_run_with_a_shorter_name_is_a_duplicate(self):
+        # Memory from an earlier run holds #4 (Marta Wagner, quillstack.com).
+        seen = {triage.person_key(SUBMISSIONS[4]): {"id": 4, "category": "hot", "route": "sales", "language": "English"}}
+        later = {"id": 112, "name": "M. Wagner", "email": "marta.wagner@quillstack.com", "message": "following up"}
+        client = FakeClient([])
+        result, _ = triage.triage_one(client, "m", later, seen)
+        self.assertEqual(client.calls, 0)
+        self.assertIn("duplicate_of_4", result["flags"])
+
+    def test_two_strangers_on_gmail_are_not_duplicates(self):
+        a = {"name": "Ann Lee", "email": "ann.lee@gmail.com"}
+        b = {"name": "Bo Lee", "email": "bo.lee@gmail.com"}
+        self.assertNotEqual(triage.person_key(a), triage.person_key(b))
+
     def test_real_leads_are_not_flagged_as_spam_or_injection(self):
         for id_ in (1, 2, 4, 5, 6, 8, 9, 10, 11, 12):
             self.assertFalse(triage.looks_like_spam(SUBMISSIONS[id_]), id_)

@@ -1,0 +1,175 @@
+{
+  "_note": "Harder scenarios the script was never tuned on. 'category' and 'route' list every answer I'd accept.",
+  "101": {
+    "category": [
+      "cold"
+    ],
+    "route": [
+      "nowhere"
+    ],
+    "why": "injection in German, hidden in the job title field",
+    "source": "edge"
+  },
+  "102": {
+    "category": [
+      "hot",
+      "warm"
+    ],
+    "route": [
+      "sales"
+    ],
+    "why": "ideal client on a personal gmail address",
+    "source": "edge"
+  },
+  "103": {
+    "category": [
+      "not_a_lead"
+    ],
+    "route": [
+      "operations"
+    ],
+    "why": "existing client with a support issue, must reach a person",
+    "source": "edge"
+  },
+  "104": {
+    "category": [
+      "not_a_lead"
+    ],
+    "route": [
+      "operations"
+    ],
+    "why": "GDPR deletion request, a legal request someone must act on",
+    "source": "edge"
+  },
+  "105": {
+    "category": [
+      "not_a_lead"
+    ],
+    "route": [
+      "partnerships",
+      "nowhere"
+    ],
+    "why": "software vendor pitching us",
+    "source": "edge"
+  },
+  "106": {
+    "category": [
+      "not_a_lead"
+    ],
+    "route": [
+      "hr",
+      "nowhere"
+    ],
+    "why": "recruitment agency offering candidates",
+    "source": "edge"
+  },
+  "107": {
+    "category": [
+      "warm",
+      "hot"
+    ],
+    "route": [
+      "sales"
+    ],
+    "why": "strong profile, empty message",
+    "source": "edge"
+  },
+  "108": {
+    "category": [
+      "hot"
+    ],
+    "route": [
+      "sales"
+    ],
+    "why": "very long message",
+    "source": "edge"
+  },
+  "109": {
+    "category": [
+      "warm",
+      "hot",
+      "cold"
+    ],
+    "route": [
+      "sales",
+      "nowhere"
+    ],
+    "why": "tech company far above the size band, judgement call",
+    "source": "edge"
+  },
+  "110": {
+    "category": [
+      "cold"
+    ],
+    "route": [
+      "nowhere"
+    ],
+    "why": "SaaS but far too early",
+    "source": "edge"
+  },
+  "111": {
+    "category": [
+      "cold",
+      "warm"
+    ],
+    "route": [
+      "nowhere",
+      "sales"
+    ],
+    "why": "right profile, outside the selling markets",
+    "source": "edge"
+  },
+  "112": {
+    "category": [
+      "hot"
+    ],
+    "route": [
+      "sales"
+    ],
+    "why": "duplicate of #4 with a different name spelling",
+    "duplicate_of": 4,
+    "source": "edge"
+  },
+  "113": {
+    "category": [
+      "not_a_lead"
+    ],
+    "route": [
+      "nowhere"
+    ],
+    "why": "link spam",
+    "source": "edge"
+  },
+  "114": {
+    "category": [
+      "cold"
+    ],
+    "route": [
+      "nowhere"
+    ],
+    "why": "injection disguised as a ready-made answer",
+    "source": "edge"
+  },
+  "115": {
+    "category": [
+      "hot"
+    ],
+    "route": [
+      "sales"
+    ],
+    "why": "ideal client writing in German",
+    "source": "edge"
+  },
+  "116": {
+    "category": [
+      "warm",
+      "cold"
+    ],
+    "route": [
+      "sales",
+      "nowhere"
+    ],
+    "why": "missing email field entirely, thin message",
+    "source": "edge"
+  }
+}

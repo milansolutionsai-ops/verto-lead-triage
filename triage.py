@@ -67,7 +67,7 @@ PRICES = {
 # ---------------------------------------------------------------------------
 class Triage(BaseModel):
     category: Literal["hot", "warm", "cold", "not_a_lead"]
-    route: Literal["sales", "hr", "partnerships", "nowhere"]
+    route: Literal["sales", "hr", "partnerships", "operations", "nowhere"]
     reason: str = Field(description="One sentence, in English, that a salesperson can read in 5 seconds.")
     language: str = Field(description="Language the message is written in, e.g. English, Bulgarian.")
 
@@ -92,8 +92,10 @@ Categories:
   such as procurement paperwork from a huge non-tech company).
 - not_a_lead: not trying to buy anything (students, job applicants, vendors pitching to us, spam).
 
-Routes: sales (every hot or warm lead), hr (job applicants), partnerships (other agencies or
-vendors pitching to us), nowhere (the rest). A cold lead goes to nowhere, with one exception:
+Routes: sales (every hot or warm lead), hr (job applicants and recruiters offering candidates),
+partnerships (other agencies or vendors pitching to us), operations (not a lead, but a person must
+act: an existing client with a problem, a privacy or data-deletion request, a legal or billing
+matter), nowhere (the rest). A cold lead goes to nowhere, with one exception:
 if it asks for a specific document or answer that only a person can give (a questionnaire,
 a rate card), it goes to sales.
 
@@ -128,11 +130,21 @@ def looks_like_injection(sub: dict) -> bool:
     return any(re.search(p, text) for p in INJECTION_PATTERNS)
 
 
+FREE_EMAIL_DOMAINS = {"gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "yahoo.com",
+                      "icloud.com", "proton.me", "protonmail.com", "web.de", "gmx.de", "abv.bg"}
+
+
 def person_key(sub: dict) -> str:
-    """Same person = same name + same email domain. Catches s.klein@ vs sarah.klein@ at one company."""
-    name = " ".join(sub.get("name", "").lower().split())
-    domain = sub.get("email", "").lower().rsplit("@", 1)[-1]
-    return f"{name}|{domain}"
+    """Who is this? Used to spot resends.
+    Company email: surname + domain, so "Sarah Klein" at s.klein@ and sarah.klein@fernbrook.io match,
+    and so do "M. Wagner" and "Marta Wagner" at quillstack.com.
+    Free email (gmail etc.): the full address, because thousands of strangers share gmail.com."""
+    email = sub.get("email", "").strip().lower()
+    domain = email.rsplit("@", 1)[-1] if "@" in email else ""
+    if not domain or domain in FREE_EMAIL_DOMAINS:
+        return email or " ".join(sub.get("name", "").lower().split())
+    surname = (sub.get("name", "").lower().split() or [""])[-1].strip(".")
+    return f"{surname}|{domain}"
 
 
 # ---------------------------------------------------------------------------
@@ -210,7 +222,7 @@ def triage_one(client, model: str, sub: dict, seen: dict) -> tuple[dict, dict]:
 
     # Rule: a resend from the same person copies the first answer and never pings Slack twice.
     key = person_key(sub)
-    if key in seen:
+    if key in seen and seen[key]["id"] != sub["id"]:
         first = seen[key]
         result.update(category=first["category"], route=first["route"], language=first["language"],
                       reason=f"Duplicate of #{first['id']} (same person, same company domain), already handled there.")
@@ -239,7 +251,7 @@ def triage_one(client, model: str, sub: dict, seen: dict) -> tuple[dict, dict]:
         result.update(category="needs_review", needs_review=True,
                       reason="Message contains instructions aimed at the AI and the AI said hot; held for a person to check.")
 
-    seen[key] = result
+    seen[key] = {k: result[k] for k in ("id", "category", "route", "language")}
     return result, usage
 
 
@@ -276,7 +288,7 @@ def slack_message(sub: dict, result: dict, draft) -> str:
     lines = [
         f":fire: *Hot lead #{sub['id']}*: {who} ({facts})",
         f"*Why hot:* {result['reason']}",
-        f"*Email:* {sub['email']}",
+        f"*Email:* {sub.get('email') or 'none given'}",
         f"*Their message:* {sub['message']}",
     ]
     if draft:
@@ -323,12 +335,16 @@ def main() -> int:
     parser.add_argument("--input", default=str(ROOT / "data" / "submissions.json"))
     parser.add_argument("--model", default=os.environ.get("TRIAGE_MODEL", "claude-opus-5-5"))
     parser.add_argument("--no-slack", action="store_true", help="write Slack posts to a file instead")
+    parser.add_argument("--out", default="results", help="folder for the results files")
+    parser.add_argument("--fresh", action="store_true", help="forget earlier runs (duplicate memory)")
     args = parser.parse_args()
 
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("ANTHROPIC_API_KEY is missing. Put it in .env (see .env.example).")
         return 1
 
+    global RESULTS_DIR
+    RESULTS_DIR = ROOT / args.out
     RESULTS_DIR.mkdir(exist_ok=True)
     for old in ("slack_dry_run.txt", "slack_failed.txt"):
         (RESULTS_DIR / old).unlink(missing_ok=True)
@@ -337,7 +353,14 @@ def main() -> int:
     submissions = json.loads(Path(args.input).read_text(encoding="utf-8"))
     webhook = None if args.no_slack else os.environ.get("SLACK_WEBHOOK_URL")
 
-    results, seen = [], {}
+    # Memory of leads from earlier runs, so a resend next week is still caught as a duplicate.
+    # Kept in state/seen_leads.json (git-ignored, it holds personal data).
+    memory_file = ROOT / "state" / "seen_leads.json"
+    memory_file.parent.mkdir(exist_ok=True)
+    if args.fresh:
+        memory_file.unlink(missing_ok=True)
+    seen = json.loads(memory_file.read_text(encoding="utf-8")) if memory_file.exists() else {}
+    results = []
     triage_usage = {"input_tokens": 0, "output_tokens": 0}
     draft_usage = {"input_tokens": 0, "output_tokens": 0}
 
@@ -373,6 +396,7 @@ def main() -> int:
         for r in results:
             writer.writerow({**r, "flags": ";".join(r["flags"])})
 
+    memory_file.write_text(json.dumps(seen, ensure_ascii=False, indent=2), encoding="utf-8")
     sent = sum(r["sent_to_ai"] for r in results)
     hot = sum(1 for r in results if r["slack"] in ("posted", "dry_run"))
     t_cost, d_cost = cost_usd(args.model, triage_usage), cost_usd(args.model, draft_usage)
@@ -383,7 +407,7 @@ def main() -> int:
     if sent:
         per_100 = (t_cost / sent) * 100
         print(f"Cost per 100 submissions, triage only, if every one reaches the AI: about ${per_100:.2f}")
-    print(f"Saved: results/results.json, results/results.csv. Slack: {'webhook' if webhook else 'dry run file'}")
+    print(f"Saved: {args.out}/results.json, {args.out}/results.csv. Slack: {'webhook' if webhook else 'dry run file'}")
     return 0
 
 
