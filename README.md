@@ -10,8 +10,11 @@ The calls I made:
 
 - **Test past your 12 examples.** I asked for cases the brief didn't cover. That became a second set of 17, and it found a gap: no route for "not a lead, but someone has to act".
 - **An outside review before sending.** Three other models reviewed the whole repo: Fable, then Gemini and ChatGPT, which I ran myself in their own chats. Claude Code sorted their findings into real problems and wrong claims, and fixed the real ones. Most of the guards in the failure table came out of that.
-- **The model.** The first version ran on Opus. That felt like too much for sorting form submissions, so I had Haiku, Sonnet and Opus measured on the same cases and picked Sonnet (see What it costs for why).
-- **A backup model from another company** (OpenAI's GPT), so the triage keeps working when Anthropic is down.
+- **The model.** The first version ran on Opus. That felt like too much for sorting form submissions, so I had Haiku, Sonnet and Opus measured on the same cases. Haiku was the first pick on price. I moved the default to Sonnet once the numbers showed the gap is about 30 cents per 100 submissions (see What it costs).
+- **A backup model from another company.** The first backup was the same Claude model on other servers. I changed it to OpenAI's GPT, so an Anthropic outage doesn't take both down.
+- **"Existing client" is a claim, not a fact.** The model only reads the message, so it can't know who is a client. I wrote that down as a limit, and the real check belongs to a CRM lookup by email.
+- **Duplicates belong to the CRM.** The script only catches a resend inside one batch. In real use the CRM should match a new submission against existing contacts by email, phone or name, so Sarah Klein (#1 and #9) stays one contact.
+- **The next step.** The reply draft is what I built. The CRM handoff is what I'd build next: contact, deal in the right stage, an owner with a task, and an instant "we got your message". I kept the draft on top of it.
 - **Slack for real**, in my own test workspace, not only as a file.
 
 ```
@@ -31,6 +34,10 @@ submissions.json
 
 ## Run it
 
+You need Python 3.10 or newer and an Anthropic API key. Slack and OpenRouter are optional.
+
+Windows:
+
 ```
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
@@ -39,6 +46,19 @@ copy .env.example .env        (add ANTHROPIC_API_KEY, and SLACK_WEBHOOK_URL if y
 .venv\Scripts\python check.py
 .venv\Scripts\python tests\test_failures.py
 ```
+
+Mac or Linux:
+
+```
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env
+.venv/bin/python triage.py
+.venv/bin/python check.py
+.venv/bin/python tests/test_failures.py
+```
+
+To run your own submissions, put them in a JSON file shaped like `data/submissions.json` and pass `--input yourfile.json`.
 
 The tests need no API key: they swap Claude for a stand-in that misbehaves on purpose. Two more commands, both optional:
 
@@ -49,7 +69,7 @@ The tests need no API key: they swap Claude for a stand-in that misbehaves on pu
 
 Without a Slack webhook, or with `--no-slack`, the Slack posts go to `results/slack_dry_run.txt` so nothing is lost.
 
-I ran it once against a real test Slack workspace. `docs/slack-hot-lead-post.jpg` shows lead #8 as it arrived, with the Bulgarian reply draft and the English summary under it. The results files in the repo come from the latest run, after the review fixes, with Slack switched off, so the posts it would have sent are in `results/slack_dry_run.txt`.
+I ran it once against a real test Slack workspace. `docs/slack-hot-lead-post.jpg` shows part of lead #8 as it arrived: the Bulgarian reply draft and the English summary under it. The results files in the repo come from the latest run, after the review fixes, with Slack switched off, so the posts it would have sent are in `results/slack_dry_run.txt`.
 
 ## How I checked it
 
@@ -100,7 +120,7 @@ Twelve, or 29, examples prove the plumbing and the obvious cases. They don't pro
 - Company size and country are whatever the person typed. A small company can type 201-500 and look hot.
 - It can't tell if someone really is a client. It only reads the message, so "existing client" means the person says so. In real use a CRM lookup by email would decide that.
 - #10 ("pricing?") is warm because the model guessed from the domain globexcloud.com that it's a tech company. That's a guess, and the reason says so. A person should check it.
-- Duplicates are only caught inside one batch. A resend next week would be a new lead. In real use that check belongs in the CRM, which already knows every contact.
+- Duplicates are only caught inside one batch. A resend next week would be a new lead. In real use the CRM should dedupe the contact against existing ones by email, phone or name.
 - The duplicate rule is strict, so "Katrin Vogel" at k.vogel@ and "K. Vogel" at katrin.vogel@ are treated as two people (edge case #117). Sales gets a second ping for the same person. I chose that over merging two real colleagues.
 - Someone who sends the same injection ten times gets ten AI calls and ten "needs a person" pings. Fine at contact-form volume. At scale it wants a rate limit per email.
 - The injection keyword check only catches obvious English phrasing and a pasted JSON answer. The German one in the edge set got past the keywords, and the model still ignored it. So the model is the main guard and the keywords are a backup.
