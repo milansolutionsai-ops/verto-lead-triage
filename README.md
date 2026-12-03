@@ -29,6 +29,8 @@ copy .env.example .env        (add ANTHROPIC_API_KEY and SLACK_WEBHOOK_URL)
 
 Without a Slack webhook, or with `--no-slack`, the Slack posts go to `results/slack_dry_run.txt` so nothing is lost.
 
+The results in this repo come from a real run that posted to a test Slack workspace. `docs/slack-hot-lead-post.jpg` shows lead #8 as it arrived, with the Bulgarian reply draft and the English summary under it.
+
 ## How I checked it
 
 I wrote down what I expected for all 12 submissions in `data/expected.json` before the first run. Five of those labels are yours from the brief, the other seven are mine. `check.py` compares the output against that file.
